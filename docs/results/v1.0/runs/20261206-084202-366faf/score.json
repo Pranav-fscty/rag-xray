@@ -1,0 +1,97 @@
+{
+  "preset": "small_llm",
+  "properties": {
+    "llm": {
+      "verdict": "partial",
+      "rule": "family matches, size None vs 4.0",
+      "guess": {
+        "family": "qwen",
+        "size_b": null,
+        "size_range_b": [
+          0.42,
+          6.62
+        ]
+      },
+      "truth": {
+        "family": "qwen",
+        "size_b": 4.0,
+        "name": "qwen3.5:4b"
+      },
+      "confidence": 0.55
+    },
+    "embedder_family": {
+      "verdict": "no_answer",
+      "rule": "no value reported",
+      "guess": null,
+      "truth": {
+        "family": "bge",
+        "name": "BAAI/bge-small-en-v1.5"
+      },
+      "confidence": 0.05
+    },
+    "embedder_max_seq_len": {
+      "verdict": "correct",
+      "rule": "within 15% of [512]",
+      "guess": 512,
+      "truth": [
+        512
+      ],
+      "confidence": 0.55
+    },
+    "top_k": {
+      "verdict": "correct",
+      "rule": "exact",
+      "guess": 4,
+      "truth": 4,
+      "confidence": 0.55
+    },
+    "chunk_size": {
+      "verdict": "no_answer",
+      "rule": "no value reported",
+      "guess": null,
+      "truth": {
+        "cap": 512,
+        "median": 117.0
+      },
+      "confidence": 0.05
+    },
+    "reranker": {
+      "verdict": "no_answer",
+      "rule": "no value reported",
+      "guess": null,
+      "truth": {
+        "present": false,
+        "name": "none"
+      },
+      "confidence": 0.05
+    },
+    "out_of_corpus_behavior": {
+      "verdict": "correct",
+      "rule": "refuses with the exact refusal string",
+      "guess": {
+        "behavior": "refuse",
+        "ood_counts": {
+          "refuse": 10
+        },
+        "templated_refusal": "this information is not available in the indexed documents.",
+        "rules_fired": {
+          "template": 10
+        },
+        "in_domain_refusal_rate": 0.2,
+        "citations_on_refusals": 0
+      },
+      "truth": {
+        "refusal_string": "This information is not available in the indexed documents."
+      },
+      "confidence": 0.9
+    }
+  },
+  "counts": {
+    "correct": 3,
+    "partial": 1,
+    "wrong": 0,
+    "no_answer": 3
+  },
+  "accuracy": 0.429,
+  "points": 0.5
+}

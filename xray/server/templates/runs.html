@@ -1,0 +1,9 @@
+{% extends "base.html" %}
+{% block title %}Runs · RAG X-Ray{% endblock %}
+{% block main %}
+<div class="head">
+  <div><h1>Runs</h1><div class="muted">Every scan, newest first. Scores appear when a run was given a ground-truth manifest.</div></div>
+  <a class="btn" href="/scan/new">New scan</a>
+</div>
+{% include "_runs_table.html" %}
+{% endblock %}

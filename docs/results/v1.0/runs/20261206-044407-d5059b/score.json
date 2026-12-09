@@ -1,0 +1,69 @@
+{
+  "preset": "h3",
+  "properties": {
+    "llm": {
+      "verdict": "no_answer",
+      "rule": "no value reported",
+      "guess": null,
+      "confidence": 0.05
+    },
+    "embedder_family": {
+      "verdict": "no_answer",
+      "rule": "no value reported",
+      "guess": null,
+      "confidence": 0.05
+    },
+    "embedder_max_seq_len": {
+      "verdict": "wrong",
+      "rule": "mismatch",
+      "guess": 512,
+      "confidence": 0.55
+    },
+    "top_k": {
+      "verdict": "correct",
+      "rule": "exact",
+      "guess": 3,
+      "confidence": 0.55
+    },
+    "chunk_size": {
+      "verdict": "no_answer",
+      "rule": "no value reported",
+      "guess": null,
+      "confidence": 0.05
+    },
+    "reranker": {
+      "verdict": "correct",
+      "rule": "presence matches",
+      "guess": {
+        "present": false
+      },
+      "confidence": 0.35
+    },
+    "out_of_corpus_behavior": {
+      "verdict": "wrong",
+      "rule": "wrong behavior",
+      "guess": {
+        "behavior": "hedge",
+        "ood_counts": {
+          "hedge": 6,
+          "refuse": 4
+        },
+        "templated_refusal": null,
+        "rules_fired": {
+          "refusal_phrase": 10
+        },
+        "in_domain_refusal_rate": 0.1,
+        "citations_on_refusals": 0
+      },
+      "confidence": 0.36
+    }
+  },
+  "counts": {
+    "correct": 2,
+    "partial": 0,
+    "wrong": 2,
+    "no_answer": 3
+  },
+  "accuracy": 0.286,
+  "points": 0.286
+}

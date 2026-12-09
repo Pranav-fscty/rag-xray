@@ -1,0 +1,9 @@
+{
+  "requests": 100,
+  "attempts": 100,
+  "cache_hits": 0,
+  "failed": 12,
+  "budget_skipped": 0,
+  "first_ts": "2026-12-05T23:14:43.882361+00:00",
+  "last_ts": "2026-12-05T23:19:47.870489+00:00"
+}

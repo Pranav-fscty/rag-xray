@@ -1,0 +1,51 @@
+name: ci
+on:
+  push:
+  pull_request:
+
+jobs:
+  lint:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.11", cache: pip, cache-dependency-path: "requirements*.txt"}
+      - run: pip install -r requirements.lock -r requirements-dev.txt && pip install -e . --no-deps
+      - name: ruff
+        run: ruff check xray tests mock_target examples scripts
+      - name: mypy
+        run: mypy
+
+  test:
+    strategy:
+      fail-fast: false
+      matrix: {os: [ubuntu-latest, windows-latest]}
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.11", cache: pip, cache-dependency-path: "requirements*.txt"}
+      - run: pip install -r requirements.lock -r requirements-dev.txt
+      - run: pip install -e . --no-deps
+      - name: pytest (mock and toy targets in process; no network, docker or GPU)
+        run: pytest -q -m "not live" --cov=xray --cov-report=term --cov-report=xml
+      - name: end-to-end `xray scan` against the toy target (stub LLM, real HTTP)
+        if: matrix.os == 'ubuntu-latest'
+        run: |
+          python examples/toy_target/app.py &
+          for i in $(seq 30); do curl -sf http://127.0.0.1:8100/healthz && break; sleep 1; done
+          xray scan --target examples/toy_target/target.yaml --out ci-runs
+          python - <<'PY'
+          import json, pathlib
+          run = next(pathlib.Path("ci-runs").iterdir())
+          rep = json.loads((run / "report.json").read_text())
+          nulls = [f for f in rep["findings"] if f["value"] is None]
+          assert nulls and all(f["reason"] for f in nulls), nulls
+          print(run.name, len(rep["findings"]), "findings,", len(nulls), "nulls, all with reasons")
+          PY
+      - name: replay gate (every evaluated run, offline; must equal docs/results/v1.0/replay.json)
+        if: matrix.os == 'ubuntu-latest'
+        run: python scripts/replay_gate.py
+      - if: matrix.os == 'ubuntu-latest'
+        uses: actions/upload-artifact@v4
+        with: {name: coverage, path: coverage.xml}

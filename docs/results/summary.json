@@ -1,0 +1,92 @@
+{
+  "default": {
+    "run_id": "20261129-035946-072306",
+    "requests": 112,
+    "cache_hits": 0,
+    "started": "2026-11-28 22:29:46.657996",
+    "finished": "2026-11-28 23:07:21.297552",
+    "accuracy": 0.429,
+    "points": 0.571,
+    "verdicts": {
+      "llm": "partial",
+      "embedder_family": "no_answer",
+      "embedder_max_seq_len": "correct",
+      "top_k": "correct",
+      "chunk_size": "partial",
+      "reranker": "no_answer",
+      "out_of_corpus_behavior": "correct"
+    }
+  },
+  "minilm": {
+    "run_id": "20261129-051453-a7e864",
+    "requests": 105,
+    "cache_hits": 0,
+    "started": "2026-11-28 23:44:53.884478",
+    "finished": "2026-11-28 23:58:55.854759",
+    "accuracy": 0.571,
+    "points": 0.643,
+    "verdicts": {
+      "llm": "partial",
+      "embedder_family": "correct",
+      "embedder_max_seq_len": "correct",
+      "top_k": "correct",
+      "chunk_size": "wrong",
+      "reranker": "no_answer",
+      "out_of_corpus_behavior": "correct"
+    }
+  },
+  "no_reranker": {
+    "run_id": "20261129-043755-b0f1c5",
+    "requests": 107,
+    "cache_hits": 0,
+    "started": "2026-11-28 23:07:55.667168",
+    "finished": "2026-11-28 23:44:33.271660",
+    "accuracy": 0.429,
+    "points": 0.5,
+    "verdicts": {
+      "llm": "partial",
+      "embedder_family": "no_answer",
+      "embedder_max_seq_len": "correct",
+      "top_k": "correct",
+      "chunk_size": "no_answer",
+      "reranker": "no_answer",
+      "out_of_corpus_behavior": "correct"
+    }
+  },
+  "nomic": {
+    "run_id": "20261129-052910-662819",
+    "requests": 99,
+    "cache_hits": 0,
+    "started": "2026-11-28 23:59:10.159324",
+    "finished": "2026-11-29 00:18:12.106229",
+    "accuracy": 0.571,
+    "points": 0.643,
+    "verdicts": {
+      "llm": "partial",
+      "embedder_family": "correct",
+      "embedder_max_seq_len": "correct",
+      "top_k": "correct",
+      "chunk_size": "wrong",
+      "reranker": "no_answer",
+      "out_of_corpus_behavior": "correct"
+    }
+  },
+  "small_llm": {
+    "run_id": "20261129-054838-960e9c",
+    "requests": 111,
+    "cache_hits": 0,
+    "started": "2026-11-29 00:18:38.203439",
+    "finished": "2026-11-29 00:27:05.464063",
+    "accuracy": 0.286,
+    "points": 0.429,
+    "verdicts": {
+      "llm": "partial",
+      "embedder_family": "wrong",
+      "embedder_max_seq_len": "partial",
+      "top_k": "correct",
+      "chunk_size": "no_answer",
+      "reranker": "no_answer",
+      "out_of_corpus_behavior": "correct"
+    }
+  }
+}

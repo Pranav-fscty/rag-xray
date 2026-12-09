@@ -1,0 +1,24 @@
+{% set live = runs | selectattr("status", "in", ["queued", "running"]) | list %}
+<div class="card table-wrap" id="runs" {% if live %}hx-get="/ui/runs-table" hx-trigger="every 4s" hx-swap="outerHTML"{% endif %}>
+{% if runs %}
+<table>
+  <thead><tr><th>Run</th><th>Status</th><th>Target</th><th>Preset</th><th>Started (UTC)</th><th class="num">Requests</th><th class="num">Findings</th><th class="num">Score</th></tr></thead>
+  <tbody>
+  {% for r in runs %}
+  <tr>
+    <td class="mono"><a href="/runs/{{ r.id }}">{{ r.id }}</a></td>
+    <td><span class="badge s-{{ r.status }}">{{ r.status }}</span></td>
+    <td class="mono small">{{ r.target_url }}</td>
+    <td>{{ r.label or "—" }}</td>
+    <td class="small">{{ r.created_at | dt }}</td>
+    <td class="num">{{ r.requests }}</td>
+    <td class="num">{{ r.findings }}</td>
+    <td class="num">{% if r.accuracy is not none %}<b>{{ r.accuracy | pct }}</b> <span class="muted small">({{ r.points | pct }} pts)</span>{% else %}<span class="muted">—</span>{% endif %}</td>
+  </tr>
+  {% endfor %}
+  </tbody>
+</table>
+{% else %}
+<div class="pad card" style="border:0">No runs yet. <a href="/scan/new">Start a scan</a> or run <code>xray probe</code>.</div>
+{% endif %}
+</div>

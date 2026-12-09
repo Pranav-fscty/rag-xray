@@ -1,0 +1,63 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "rag-xray"
+version = "1.2.0"
+description = "Chaos engineering for RAG pipelines: fault experiments plus black-box inference of what's really running."
+readme = "README.md"
+requires-python = ">=3.11"
+# Direct deps, pinned. requirements.lock pins the whole tree (use it for reproducible installs and CI).
+dependencies = [
+    "httpx==0.28.1",
+    "pydantic==2.14.3",
+    "pydantic-settings==2.16.2",
+    "typer==0.28.0",
+    "fastapi==0.162.2",
+    "uvicorn==0.54.0",
+    "tiktoken==0.14.0",
+    "jinja2==3.1.6",
+    "sqlmodel==0.0.50",
+    "python-multipart==0.0.34",
+    "pyyaml==6.0.4",
+]
+
+[project.optional-dependencies]
+dev = ["pytest==9.2.0", "ruff==0.17.6", "mypy==2.4.1", "pytest-cov==7.1.0"]
+
+[project.scripts]
+xray = "xray.cli:app"
+
+[tool.setuptools.packages.find]
+include = ["xray*", "mock_target*"]
+
+[tool.setuptools.package-data]
+xray = ["profiles/*.toml", "_tiktoken/*", "server/templates/*.html", "server/static/*.css", "server/static/vendor/*.js"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+filterwarnings = ["ignore:Using `httpx` with `starlette.testclient`"]
+markers = ["live: needs a live target, docker or a GPU (skipped in CI with -m 'not live')"]
+
+[tool.ruff]
+line-length = 170
+target-version = "py311"
+extend-exclude = ["xray/_tiktoken", "xray/server/static"]
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP"]
+ignore = ["B008", "B905", "UP017", "UP007", "UP045", "E731"]  # B008: FastAPI/typer defaults in signatures are the documented pattern
+
+[tool.mypy]
+python_version = "3.11"
+packages = ["xray"]
+ignore_missing_imports = true
+# Probes and the client use loosely typed JSON on purpose; type-check signatures, not every dict access.
+check_untyped_defs = false
+
+[[tool.mypy.overrides]]
+# Explicitly ignored, not fixed: the client and probes juggle untyped JSON replies and Optional cache/replay
+# members whose None-ness is guarded by control flow mypy can't follow. Revisit with TypedDicts if they grow.
+module = ["xray.client", "xray.probes.*"]
+disable_error_code = ["arg-type", "union-attr", "assignment", "var-annotated"]

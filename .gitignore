@@ -1,0 +1,45 @@
+# virtual environments and local environment files
+.venv/
+venv/
+env/
+.env
+.env.*
+xray.toml
+
+# caches and build output
+__pycache__/
+*.py[cod]
+*.egg-info/
+build/
+dist/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+htmlcov/
+.coverage
+coverage.xml
+.xray_cache.sqlite
+
+# local scans and logs (the evaluated runs are copied to docs/results/v1.0/runs/ by scripts/analyze.py)
+runs/
+!docs/results/v1.0/runs/
+!docs/results/phase-b/runs/
+*.log
+*.tmp
+*.bak
+*.orig.json
+
+# ground-truth manifests (scoring only; never read by probes)
+ground_truth/
+
+# OS and editor files
+.DS_Store
+Thumbs.db
+desktop.ini
+.idea/
+.vscode/
+*.swp
+*~
+
+# recorded dev scans used by the regression gate (scripts/regression_gate.py)
+!tests/fixtures/**

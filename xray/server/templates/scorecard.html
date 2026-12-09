@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% block title %}Scorecard · RAG X-Ray{% endblock %}
+{% block main %}
+<div class="head">
+  <div><h1>Scorecard</h1><div class="muted">Latest scored run per preset label. Rules: <code>xray/scoring/README.md</code> (fixed before the first scored scan).</div></div>
+  {% if overall is not none %}<div class="stats"><div class="stat"><b>{{ overall | pct }}</b><span>correct overall</span></div>
+    <div class="stat"><b>{{ totals.correct }}/{{ totals.values() | sum }}</b><span>cells correct</span></div></div>{% endif %}
+</div>
+<div class="legend small" style="margin-bottom:12px">{% for v in VERDICTS %}<span class="badge v-{{ v }}">{{ v | replace("_", " ") }}</span>{% endfor %}</div>
+{% if cols %}
+<div class="card table-wrap"><table class="heat">
+  <thead><tr><th>Property</th>{% for c in cols %}<th style="text-align:center"><a href="/runs/{{ c.run.id }}">{{ c.label }}</a></th>{% endfor %}<th class="num">Correct</th></tr></thead>
+  <tbody>
+  {% for p in SCORED %}
+  <tr><td><b>{{ p }}</b></td>
+    {% for c in cols %}{% set r = c.score.properties[p] %}
+    <td class="cell v-{{ r.verdict }}" title="guess: {{ short(r.guess, 200) }} | truth: {{ short(r.truth, 200) }} | {{ r.rule }}">{{ r.verdict | replace("_", " ") }}{% if r.guess is not none %}<small>{{ short(r.guess, 28) }}</small>{% endif %}</td>
+    {% endfor %}
+    <td class="num">{{ by_property[p] }}/{{ cols | length }}</td></tr>
+  {% endfor %}
+  <tr><td><b>Accuracy</b></td>{% for c in cols %}<td style="text-align:center"><b>{{ c.score.accuracy | pct }}</b> <span class="muted small">{{ c.score.points | pct }} pts</span></td>{% endfor %}<td class="num"><b>{{ overall | pct }}</b></td></tr>
+  </tbody>
+</table></div>
+{% else %}<p class="muted">No scored runs yet. Start a scan with a manifest, or pass <code>--manifest</code> to <code>xray probe</code>.</p>{% endif %}
+{% endblock %}

@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>X-Ray report {{ run.label or run.id }}</title>
+<style>{{ css | safe }}
+.summary-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 10px; }
+.cellcard { border: 1px solid var(--line); border-radius: 10px; padding: 10px 12px; background: var(--surface); }
+.cellcard .mono { overflow-wrap: anywhere; }
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap"><span class="brand"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="5.5" fill="none" stroke="currentColor" stroke-width="1.5" opacity=".55"/><circle cx="12" cy="12" r="2" fill="currentColor"/></svg><span>RAG X-Ray report</span></span></div></header>
+<main class="wrap">
+<div class="head">
+  <div>
+    <h1>{{ run.label or "Run" }} <span class="mono muted" style="font-size:15px">{{ run.id }}</span></h1>
+    <div class="muted">Target {{ run.target_url }} · {{ run.created_at | dt }} · {{ run.requests }} requests · probes {{ probes | join(", ") }}</div>
+  </div>
+  {% if score %}<div class="stats"><div class="stat"><b>{{ score.accuracy | pct }}</b><span>correct</span></div><div class="stat"><b>{{ score.points | pct }}</b><span>points (partial = ½)</span></div></div>{% endif %}
+</div>
+
+{% if score %}
+<h2>Scorecard <span class="muted small">vs <code>{{ run.manifest }}</code>; rules fixed before scanning (xray/scoring/README.md)</span></h2>
+<div class="summary-grid">
+{% for p in SCORED %}{% set r = score.properties[p] %}
+  <div class="cellcard"><div style="display:flex;justify-content:space-between;gap:8px"><b>{{ p }}</b><span class="badge v-{{ r.verdict }}">{{ r.verdict | replace("_", " ") }}</span></div>
+    <div class="small">guess <span class="mono">{{ short(r.guess, 80) if r.guess is not none else "no answer" }}</span></div>
+    <div class="small muted">truth <span class="mono">{{ short(r.truth, 80) }}</span></div>
+    <div class="small muted">{{ r.rule }}</div></div>
+{% endfor %}
+</div>
+{% endif %}
+
+{% if resilience %}
+<h2>Resilience <span class="muted small">chaos experiments, observed on this app in this run; rules fixed in xray/resilience</span></h2>
+<div class="card table-wrap"><table>
+  <thead><tr><th>Severity</th><th>Experiment</th><th>Verdict</th><th>Observation</th><th>Evidence</th></tr></thead>
+  <tbody>{% for f in resilience.findings %}<tr><td><span class="badge {{ {'problem': 'v-wrong', 'warning': 'v-partial'}.get(f.severity, 'v-no_answer') }}">{{ f.severity }}</span></td>
+    <td>{{ f.title }}</td><td class="mono small">{{ f.verdict }}</td><td class="small">{{ f.observation }}</td>
+    <td class="mono small">{% for e in f.evidence %}{{ e.fault_id or "no fault" }}{% if e.traces %}: {{ e.traces[:3] | join(", ") }}{% endif %}<br>{% endfor %}</td></tr>{% endfor %}</tbody>
+</table></div>
+{% endif %}
+
+{% if svg %}
+<h2>{% if resilience %}Chaos timeline{% else %}Timeline{% endif %}</h2>
+<div class="card pad">{{ svg | safe }}<p class="muted small" style="margin:8px 0 0">Dots = requests (x = start, y = latency); shaded = fault windows; crosses = failed; ringed = answer/status changed during a fault.</p></div>
+{% endif %}
+{% if faults %}
+<h2>Faults</h2>
+<div class="card table-wrap"><table>
+  <thead><tr><th>Fault</th><th>Action</th><th class="num">Requests</th><th class="num">Failed</th><th class="num">Changed</th><th>Guesses checked</th></tr></thead>
+  <tbody>{% for f in faults %}<tr><td class="mono small">{{ f.fault_id }}</td><td>{{ f.action }} <span class="mono small">{{ f.container }}</span></td>
+    <td class="num">{{ f.requests }}</td><td class="num">{{ f.failed }}</td><td class="num">{{ f.changed }}</td>
+    <td class="small">{% for c in f.confirmations %}<div><span class="o-{{ c.outcome }}"><b>{{ c.outcome | replace("_", " ") }}</b></span> {{ c.property }}{% if c.detail %} <span class="muted">({{ c.detail }})</span>{% endif %}</div>{% else %}<span class="muted">none linked</span>{% endfor %}</td></tr>{% endfor %}</tbody>
+</table></div>
+{% endif %}
+
+<h2>Findings</h2>
+<div class="card">
+{% for f in findings %}
+<details class="finding">
+  <summary>
+    <span class="prop">{{ f.property }}<small>{{ f.method[:70] }}</small></span>
+    <span class="val">{{ f.value_short }}</span>
+    <span class="conf"><span class="bar"><i style="width:{{ (f.confidence * 100) | round | int }}%"></i></span><span>confidence {{ "%.2f" | format(f.confidence) }} (uncalibrated)</span></span>
+    <span>{% if f.verdict %}<span class="badge v-{{ f.verdict }}">{{ f.verdict | replace("_", " ") }}</span>{% endif %}</span>
+  </summary>
+  <div class="body">
+    <dl class="kv"><dt>Value</dt><dd><pre>{{ f.value_json }}</pre></dd>{% if f.reason %}<dt>Reason</dt><dd class="mono">{{ f.reason }}</dd>{% endif %}<dt>Method</dt><dd>{{ f.method }}</dd>{% if f.notes %}<dt>Notes</dt><dd class="small">{{ f.notes }}</dd>{% endif %}</dl>
+    {% for c in f.confirmations %}<div class="confirm"><span class="o-{{ c.outcome }}"><b>{{ c.outcome | replace("_", " ") }}</b></span><span class="mono small">{{ c.fault_id }}</span><span class="small">{{ c.detail }}</span></div>{% endfor %}
+    {% if f.supporting %}<div><b>Supporting</b> <span class="muted small">other probes' results for this property (not scored)</span>{% for x in f.supporting %}<div class="small"><span class="mono">{{ x.value_short }}</span> · confidence {{ "%.2f" | format(x.confidence) }}{% if x.reason %} · reason <span class="mono">{{ x.reason }}</span>{% endif %} · <span class="muted">{{ x.method[:80] }}</span></div>{% endfor %}</div>{% endif %}
+    <div><b>Evidence</b> <span class="muted small">first {{ [f.evidence | length, 12] | min }} of {{ f.evidence | length }} traces</span>
+      <div class="evidence">{% for tid in f.evidence[:12] %}{% set t = evidence.get(tid) %}{% if t %}
+        <details><summary>{{ tid }} · {{ t.status }} · {{ "%.2f" | format(t.latency_s or 0) }} s{% if t.fault_id %} · fault {{ t.fault_id }}{% endif %}</summary>
+          <div class="loaded"><dl class="kv">{% if t.question %}<dt>Question</dt><dd>{{ t.question }}</dd>{% endif %}{% if t.answer is not none %}<dt>Answer</dt><dd>{{ t.answer[:500] }}</dd>{% endif %}</dl>
+          <details><summary class="small">Raw trace JSON</summary><pre>{{ t.raw }}</pre></details></div></details>
+      {% endif %}{% endfor %}</div>
+    </div>
+  </div>
+</details>
+{% endfor %}
+</div>
+</main>
+<footer class="wrap">Generated {{ generated }} by RAG X-Ray. Confidence scores are uncalibrated heuristics. Probes saw only the target's HTTP API (and, for faults, container pause/stop).</footer>
+</body>
+</html>

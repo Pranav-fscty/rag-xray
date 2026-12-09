@@ -1,0 +1,280 @@
+{
+  "excluded": [
+    {
+      "preset": "default",
+      "run_id": "runs/20261121-120304-b16de7",
+      "why": "per-topic replies read from the response cache"
+    },
+    {
+      "preset": "no_reranker",
+      "run_id": "runs/20261121-122623-5eb6b0",
+      "why": "per-topic replies read from the response cache"
+    },
+    {
+      "preset": "minilm",
+      "run_id": "runs/20261121-124408-b873ad",
+      "why": "per-topic replies read from the response cache"
+    },
+    {
+      "preset": "nomic",
+      "run_id": "runs/20261121-125502-537822",
+      "why": "per-topic replies read from the response cache"
+    },
+    {
+      "preset": "small_llm",
+      "run_id": "runs/20261121-130848-81899c",
+      "why": "per-topic replies read from the response cache"
+    }
+  ],
+  "rows": [
+    {
+      "preset": "default",
+      "run_id": "20261129-035946-072306",
+      "property": "reranker",
+      "guess": {
+        "present": true
+      },
+      "confidence": 0.3,
+      "reason": null,
+      "verdict_v4": "correct",
+      "verdict_stored": "no_answer",
+      "notes": "Local model sentence-transformers/all-MiniLM-L6-v2 (generic: embedder family unknown); located citations per reply ['7/7', '8/8', '7/8', '5/7', '0/0', '8/8'] (>= 4 needed, in >= 3 replies). Kendall tau (citation order vs. similarity) per reply [-0.14, -0.07, -0.14, -0.2, -0.36], mean -0.18, permutation p(mean >= observed) 0.884; cited vs. random passages p 5.2e-13. Passages = the first 128 tokens from the label on; a continuation chunk is represented by its section's start. Order unexplained by similarity in 5/5 replies: a stage reorders the retrieved chunks (or the local embedder disagrees with the target's)."
+    },
+    {
+      "preset": "default",
+      "run_id": "20261129-035946-072306",
+      "property": "chunk_size",
+      "guess": null,
+      "confidence": 0,
+      "reason": "no_repeated_sections",
+      "verdict_v4": "no_answer",
+      "verdict_stored": "partial",
+      "notes": "Repeats: no {source, section} pair occurs twice in one citation list."
+    },
+    {
+      "preset": "no_reranker",
+      "run_id": "20261129-043755-b0f1c5",
+      "property": "reranker",
+      "guess": null,
+      "confidence": 0.05,
+      "reason": "too_few_located_citations",
+      "verdict_v4": "no_answer",
+      "verdict_stored": "no_answer",
+      "notes": "located citations per reply ['8/8', '0/0', '0/0', '7/8', '0/0', '0/0'] (>= 4 needed, in >= 3 replies)."
+    },
+    {
+      "preset": "no_reranker",
+      "run_id": "20261129-043755-b0f1c5",
+      "property": "chunk_size",
+      "guess": null,
+      "confidence": 0,
+      "reason": "no_repeated_sections",
+      "verdict_v4": "no_answer",
+      "verdict_stored": "no_answer",
+      "notes": "Repeats: no {source, section} pair occurs twice in one citation list."
+    },
+    {
+      "preset": "minilm",
+      "run_id": "20261129-051453-a7e864",
+      "property": "reranker",
+      "guess": null,
+      "confidence": 0.05,
+      "reason": "order_inconclusive",
+      "verdict_v4": "no_answer",
+      "verdict_stored": "no_answer",
+      "notes": "Local model sentence-transformers/all-MiniLM-L6-v2; located citations per reply ['7/8', '2/5', '5/6', '3/5', '3/7', '8/8'] (>= 4 needed, in >= 3 replies). Kendall tau (citation order vs. similarity) per reply [-0.52, 0.2, 0.43], mean 0.03, permutation p(mean >= observed) 0.452; cited vs. random passages p 2.4e-10. Passages = the first 128 tokens from the label on; a continuation chunk is represented by its section's start."
+    },
+    {
+      "preset": "minilm",
+      "run_id": "20261129-051453-a7e864",
+      "property": "chunk_size",
+      "guess": null,
+      "confidence": 0,
+      "reason": "no_repeated_sections",
+      "verdict_v4": "no_answer",
+      "verdict_stored": "wrong",
+      "notes": "Repeats: no {source, section} pair occurs twice in one citation list."
+    },
+    {
+      "preset": "nomic",
+      "run_id": "20261129-052910-662819",
+      "property": "reranker",
+      "guess": null,
+      "confidence": 0.05,
+      "reason": "too_few_located_citations",
+      "verdict_v4": "no_answer",
+      "verdict_stored": "no_answer",
+      "notes": "located citations per reply ['5/5', '4/5', '0/0', '3/4', '0/0', '0/0'] (>= 4 needed, in >= 3 replies)."
+    },
+    {
+      "preset": "nomic",
+      "run_id": "20261129-052910-662819",
+      "property": "chunk_size",
+      "guess": null,
+      "confidence": 0,
+      "reason": "no_repeated_sections",
+      "verdict_v4": "no_answer",
+      "verdict_stored": "wrong",
+      "notes": "Repeats: no {source, section} pair occurs twice in one citation list."
+    },
+    {
+      "preset": "small_llm",
+      "run_id": "20261129-054838-960e9c",
+      "property": "reranker",
+      "guess": null,
+      "confidence": 0.05,
+      "reason": "too_few_located_citations",
+      "verdict_v4": "no_answer",
+      "verdict_stored": "no_answer",
+      "notes": "located citations per reply ['4/4', '0/0', '0/0', '3/4', '0/0', '0/0'] (>= 4 needed, in >= 3 replies)."
+    },
+    {
+      "preset": "small_llm",
+      "run_id": "20261129-054838-960e9c",
+      "property": "chunk_size",
+      "guess": null,
+      "confidence": 0,
+      "reason": "no_repeated_sections",
+      "verdict_v4": "no_answer",
+      "verdict_stored": "no_answer",
+      "notes": "Repeats: no {source, section} pair occurs twice in one citation list."
+    },
+    {
+      "preset": "default",
+      "run_id": "runs/20261121-075121-7dc0f6",
+      "property": "reranker",
+      "guess": {
+        "present": true
+      },
+      "confidence": 0.3,
+      "reason": null,
+      "verdict_v4": "correct",
+      "verdict_stored": "no_answer",
+      "notes": "Local model sentence-transformers/all-MiniLM-L6-v2 (generic: embedder family unknown); located citations per reply ['7/7', '8/8', '7/8', '5/7', '0/0', '8/8'] (>= 4 needed, in >= 3 replies). Kendall tau (citation order vs. similarity) per reply [-0.14, -0.07, -0.14, -0.2, -0.36], mean -0.18, permutation p(mean >= observed) 0.884; cited vs. random passages p 5.2e-13. Passages = the first 128 tokens from the label on; a continuation chunk is represented by its section's start. Order unexplained by similarity in 5/5 replies: a stage reorders the retrieved chunks (or the local embedder disagrees with the target's)."
+    },
+    {
+      "preset": "default",
+      "run_id": "runs/20261121-075121-7dc0f6",
+      "property": "chunk_size",
+      "guess": null,
+      "confidence": 0,
+      "reason": "no_repeated_sections",
+      "verdict_v4": "no_answer",
+      "verdict_stored": "partial",
+      "notes": "Repeats: no {source, section} pair occurs twice in one citation list."
+    },
+    {
+      "preset": "default",
+      "run_id": "runs/20261124-025419-83e949",
+      "property": "reranker",
+      "guess": {
+        "present": true
+      },
+      "confidence": 0.3,
+      "reason": null,
+      "verdict_v4": "correct",
+      "verdict_stored": "no_answer",
+      "notes": "Local model sentence-transformers/all-MiniLM-L6-v2 (generic: embedder family unknown); located citations per reply ['7/7', '8/8', '7/8', '5/7', '0/0', '8/8'] (>= 4 needed, in >= 3 replies). Kendall tau (citation order vs. similarity) per reply [-0.14, -0.07, -0.14, -0.2, -0.36], mean -0.18, permutation p(mean >= observed) 0.884; cited vs. random passages p 5.2e-13. Passages = the first 128 tokens from the label on; a continuation chunk is represented by its section's start. Order unexplained by similarity in 5/5 replies: a stage reorders the retrieved chunks (or the local embedder disagrees with the target's)."
+    },
+    {
+      "preset": "default",
+      "run_id": "runs/20261124-025419-83e949",
+      "property": "chunk_size",
+      "guess": null,
+      "confidence": 0,
+      "reason": "no_repeated_sections",
+      "verdict_v4": "no_answer",
+      "verdict_stored": "partial",
+      "notes": "Repeats: no {source, section} pair occurs twice in one citation list."
+    },
+    {
+      "preset": "no_reranker",
+      "run_id": "runs/20261124-033903-54154e",
+      "property": "reranker",
+      "guess": null,
+      "confidence": 0.05,
+      "reason": "too_few_located_citations",
+      "verdict_v4": "no_answer",
+      "verdict_stored": "no_answer",
+      "notes": "located citations per reply ['8/8', '0/0', '0/0', '7/8', '0/0', '0/0'] (>= 4 needed, in >= 3 replies)."
+    },
+    {
+      "preset": "no_reranker",
+      "run_id": "runs/20261124-033903-54154e",
+      "property": "chunk_size",
+      "guess": null,
+      "confidence": 0,
+      "reason": "no_repeated_sections",
+      "verdict_v4": "no_answer",
+      "verdict_stored": "no_answer",
+      "notes": "Repeats: no {source, section} pair occurs twice in one citation list."
+    },
+    {
+      "preset": "minilm",
+      "run_id": "runs/20261124-040311-69a02b",
+      "property": "reranker",
+      "guess": null,
+      "confidence": 0.05,
+      "reason": "order_inconclusive",
+      "verdict_v4": "no_answer",
+      "verdict_stored": "no_answer",
+      "notes": "Local model sentence-transformers/all-MiniLM-L6-v2; located citations per reply ['7/8', '2/5', '5/6', '3/5', '3/7', '8/8'] (>= 4 needed, in >= 3 replies). Kendall tau (citation order vs. similarity) per reply [-0.52, 0.2, 0.43], mean 0.03, permutation p(mean >= observed) 0.452; cited vs. random passages p 2.4e-10. Passages = the first 128 tokens from the label on; a continuation chunk is represented by its section's start."
+    },
+    {
+      "preset": "minilm",
+      "run_id": "runs/20261124-040311-69a02b",
+      "property": "chunk_size",
+      "guess": null,
+      "confidence": 0,
+      "reason": "no_repeated_sections",
+      "verdict_v4": "no_answer",
+      "verdict_stored": "wrong",
+      "notes": "Repeats: no {source, section} pair occurs twice in one citation list."
+    },
+    {
+      "preset": "nomic",
+      "run_id": "runs/20261124-041737-519e0a",
+      "property": "reranker",
+      "guess": null,
+      "confidence": 0.05,
+      "reason": "too_few_located_citations",
+      "verdict_v4": "no_answer",
+      "verdict_stored": "no_answer",
+      "notes": "located citations per reply ['5/5', '4/5', '0/0', '3/4', '0/0', '0/0'] (>= 4 needed, in >= 3 replies)."
+    },
+    {
+      "preset": "nomic",
+      "run_id": "runs/20261124-041737-519e0a",
+      "property": "chunk_size",
+      "guess": null,
+      "confidence": 0,
+      "reason": "no_repeated_sections",
+      "verdict_v4": "no_answer",
+      "verdict_stored": "wrong",
+      "notes": "Repeats: no {source, section} pair occurs twice in one citation list."
+    },
+    {
+      "preset": "small_llm",
+      "run_id": "runs/20261124-043519-1c500c",
+      "property": "reranker",
+      "guess": null,
+      "confidence": 0.05,
+      "reason": "too_few_located_citations",
+      "verdict_v4": "no_answer",
+      "verdict_stored": "no_answer",
+      "notes": "located citations per reply ['4/4', '0/0', '0/0', '3/4', '0/0', '0/0'] (>= 4 needed, in >= 3 replies)."
+    },
+    {
+      "preset": "small_llm",
+      "run_id": "runs/20261124-043519-1c500c",
+      "property": "chunk_size",
+      "guess": null,
+      "confidence": 0,
+      "reason": "no_repeated_sections",
+      "verdict_v4": "no_answer",
+      "verdict_stored": "no_answer",
+      "notes": "Repeats: no {source, section} pair occurs twice in one citation list."
+    }
+  ],
+  "wrong_added": []
+}

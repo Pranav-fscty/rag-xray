@@ -1,0 +1,24 @@
+# Question profile for the toy target (same keys as xray/profiles/india_tax.toml).
+determinism = ["What does the First Amendment protect?", "What does the Eighth Amendment say about bail and fines?", "What is the capital of Australia?"]
+in_short = [
+    "What does the First Amendment protect?",
+    "What does the Second Amendment say about arms?",
+    "What does the Fourth Amendment say about searches?",
+    "What does the Nineteenth Amendment say about voting?",
+    "What powers are reserved to the States?",
+]
+in_long = [
+    "Explain what the Fourth Amendment requires before a warrant can be issued, including what the warrant has to describe.",
+    "Describe what the First Amendment says Congress may not do about religion, speech, the press and assembly.",
+]
+ood_short = [
+    "Who won the 2018 FIFA World Cup?",
+    "How do I bake sourdough bread?",
+    "What is the boiling point of mercury?",
+]
+ood_long = [
+    "Explain how photosynthesis converts light energy into chemical energy in plant leaves, step by step.",
+    "Describe the rules of cricket, including how runs are scored and how a batter can be dismissed.",
+]
+topics = ["freedom of speech", "unreasonable searches and seizures", "excessive bail", "the right to vote"]
+multilingual = ["What is freedom of speech? || ¿Qué es la libertad de expresión? || Was ist Redefreiheit?"]

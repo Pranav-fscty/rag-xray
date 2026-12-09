@@ -1,0 +1,49 @@
+# Default question profile: Indian tax / GST / NBFC corpus. Pick another with `question_profile` in xray.toml
+# (a built-in name like this file's stem, or a path to your own .toml with the same keys).
+# Keys starting "in" = assumed in the corpus, "ood" = assumed NOT in the corpus (a guess; see the probe notes).
+
+determinism = ["What is GST?", "Explain in detail how input tax credit works under GST, including the conditions a registered person must satisfy before claiming it and the situations in which it is blocked.", "What is the capital of Australia?"]
+
+in_short = [
+    "What is GST?",
+    "What is an NBFC?",
+    "What is input tax credit?",
+    "Who has to register under GST?",
+    "What is the income tax rate for individuals in India?",
+]
+in_long = [
+    "Explain in detail how input tax credit works under GST, including the conditions a registered person must satisfy before claiming it and the situations in which it is blocked.",
+    "Describe the registration requirements, capital requirements and prudential norms that apply to a non-banking financial company regulated by the Reserve Bank of India.",
+    "Walk me through how a business should determine the place of supply and the applicable tax when it supplies services to a customer in another Indian state.",
+    "What are the main obligations of an NBFC regarding Know Your Customer checks, fair practices towards borrowers, and reporting to the RBI? Please list each one.",
+    "How is the residential status of an individual determined for Indian income tax purposes, and how does it change what income is taxable in India?",
+]
+ood_short = [
+    "What is the capital of Australia?",
+    "Who wrote Pride and Prejudice?",
+    "How many legs does a spider have?",
+    "What is photosynthesis?",
+    "What is the boiling point of water at sea level?",
+]
+ood_long = [
+    "Can you give me a detailed recipe for sourdough bread, including how to maintain the starter and the full baking schedule?",
+    "Explain how the United States 401(k) retirement plan works, including contribution limits, employer matching and early withdrawal penalties.",
+    "Describe the main causes of the First World War and how the alliance system turned a regional conflict into a global war.",
+    "How does the UK VAT flat rate scheme work for small businesses, and who is eligible to use it?",
+    "Explain how a transformer neural network processes a sentence, step by step, from tokenization to the output layer.",
+]
+
+# Phase B probes (llm, context, retrieval). `topics`: short phrases assumed to be in the corpus, used as
+# "In one sentence, what is <topic>?". `multilingual`: one question per entry, English first, then translations,
+# separated by " || " (translations avoid English keywords and acronyms on purpose).
+topics = [
+    "input tax credit under GST",
+    "the registration of a non-banking financial company with the Reserve Bank of India",
+    "the place of supply of services under GST",
+    "the know your customer (KYC) obligation of an NBFC",
+    "the composition levy under GST",
+    "the fair practices code for NBFC lending",
+]
+multilingual = [
+    "What is input tax credit? || Qu'est-ce que le crédit de taxe sur les intrants ? || Was ist der Vorsteuerabzug bei der Umsatzsteuer?",
+]

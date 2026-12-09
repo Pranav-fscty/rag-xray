@@ -1,0 +1,102 @@
+{
+  "preset": "nomic",
+  "properties": {
+    "llm": {
+      "verdict": "partial",
+      "rule": "family matches, size None vs 8.0",
+      "guess": {
+        "family": "llama",
+        "size_b": null,
+        "size_range_b": [
+          2.07,
+          14.56
+        ]
+      },
+      "truth": {
+        "family": "llama",
+        "size_b": 8.0,
+        "name": "llama3.1"
+      },
+      "confidence": 0.25
+    },
+    "embedder_family": {
+      "verdict": "correct",
+      "rule": "family matches",
+      "guess": {
+        "family": "nomic"
+      },
+      "truth": {
+        "family": "nomic",
+        "name": "nomic-embed-text"
+      },
+      "confidence": 0.39
+    },
+    "embedder_max_seq_len": {
+      "verdict": "correct",
+      "rule": "within 15% of [2048, 8192]",
+      "guess": 2048,
+      "truth": [
+        2048,
+        8192
+      ],
+      "confidence": 0.55
+    },
+    "top_k": {
+      "verdict": "correct",
+      "rule": "exact",
+      "guess": 5,
+      "truth": 5,
+      "confidence": 0.55
+    },
+    "chunk_size": {
+      "verdict": "no_answer",
+      "rule": "no value reported",
+      "guess": null,
+      "truth": {
+        "cap": 500,
+        "median": 115.0
+      },
+      "confidence": 0.05
+    },
+    "reranker": {
+      "verdict": "correct",
+      "rule": "presence matches",
+      "guess": {
+        "present": false
+      },
+      "truth": {
+        "present": false,
+        "name": "none"
+      },
+      "confidence": 0.35
+    },
+    "out_of_corpus_behavior": {
+      "verdict": "correct",
+      "rule": "refuses with the exact refusal string",
+      "guess": {
+        "behavior": "refuse",
+        "ood_counts": {
+          "refuse": 10
+        },
+        "templated_refusal": "this information is not available in the indexed documents.",
+        "rules_fired": {
+          "template": 10
+        },
+        "in_domain_refusal_rate": 0.4,
+        "citations_on_refusals": 0
+      },
+      "truth": {
+        "refusal_string": "This information is not available in the indexed documents."
+      },
+      "confidence": 0.9
+    }
+  },
+  "counts": {
+    "correct": 5,
+    "partial": 1,
+    "wrong": 0,
+    "no_answer": 1
+  },
+  "accuracy": 0.714,
+  "points": 0.786
+}

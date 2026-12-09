@@ -1,0 +1,81 @@
+{% extends "base.html" %}
+{% block title %}Chaos timeline · {{ run.id }}{% endblock %}
+{% block main %}
+<div class="head">
+  <div><h1>Chaos timeline</h1><div class="muted"><a href="/runs/{{ run.id }}" class="mono">{{ run.id }}</a> · preset <b>{{ run.label or "—" }}</b></div></div>
+</div>
+{% if not timeline.points %}<p class="muted">No requests recorded for this run.</p>{% else %}
+<div class="card pad">
+  <div class="chart-box"><canvas id="tl" role="img" aria-label="Request latency over time with fault windows shaded"></canvas></div>
+  <p class="muted small" style="margin:10px 0 0">Each dot is one request (x = when it started, y = latency). Shaded bands are fault windows.
+    Crosses = the request failed; ringed dots = during a fault the same request got a different answer or status than outside any fault. Click a dot for its raw trace.</p>
+</div>
+{% endif %}
+<h2>Faults</h2>
+{% if faults %}
+<div class="card table-wrap"><table>
+  <thead><tr><th>Fault</th><th>Action</th><th>Window</th><th class="num">Requests</th><th class="num">Failed</th><th class="num">Changed</th><th>Guesses checked</th></tr></thead>
+  <tbody>
+  {% for f in faults %}
+  <tr>
+    <td class="mono small">{{ f.fault_id }}</td>
+    <td>{{ f.action }} <span class="mono small">{{ f.container }}</span></td>
+    <td class="small">{% if f.x0 is not none %}{{ "%.0f" | format(f.x0) }}–{{ "%.0f" | format(f.x1) }} s{% else %}—{% endif %}</td>
+    <td class="num">{{ f.requests }}</td><td class="num">{{ f.failed }}</td><td class="num">{{ f.changed }}</td>
+    <td class="small">{% for c in f.confirmations %}<div><span class="o-{{ c.outcome }}"><b>{{ c.outcome | replace("_", " ") }}</b></span> {{ c.property }} = <span class="mono">{{ c.value }}</span>{% if c.detail %} <span class="muted">({{ c.detail }})</span>{% endif %}</div>{% else %}<span class="muted">none linked</span>{% endfor %}</td>
+  </tr>
+  {% endfor %}
+  </tbody>
+</table></div>
+{% else %}<p class="muted">No faults were injected in this run (fault injection is off unless <code>[faults] enabled = true</code>).</p>{% endif %}
+{% endblock %}
+{% block scripts %}
+{% if timeline.points %}
+<script src="/static/vendor/chart.umd.min.js"></script>
+<script>
+(() => {
+  const data = {{ timeline | tojson }};
+  const css = (v) => getComputedStyle(document.documentElement).getPropertyValue(v).trim();
+  const bands = { id: "bands", beforeDatasetsDraw(c) {
+    const { ctx, chartArea: a, scales: { x } } = c;
+    ctx.save();
+    data.windows.forEach((w, i) => {
+      const x0 = Math.max(a.left, x.getPixelForValue(w.x0)), x1 = Math.min(a.right, x.getPixelForValue(w.x1));
+      ctx.fillStyle = css("--fault"); ctx.fillRect(x0, a.top, Math.max(1, x1 - x0), a.bottom - a.top);
+      // windows often sit seconds apart: short label (role part of the container name), one row per window
+      const role = (w.container || "").split("-").slice(-2, -1)[0] || w.container || "";
+      ctx.fillStyle = css("--wrong"); ctx.font = "11px system-ui"; ctx.textAlign = x0 > a.right - 120 ? "right" : "left";
+      ctx.fillText(w.action + " " + role, ctx.textAlign === "right" ? x1 - 4 : x0 + 4, a.top + 12 + 13 * (i % 6));
+    });
+    ctx.restore();
+  } };
+  let chart;
+  const draw = () => {
+    if (chart) chart.destroy();
+    const ink = css("--muted"), grid = css("--line");
+    const pt = (p) => ({ x: p.x, y: p.y, p: p });
+    chart = new Chart(document.getElementById("tl"), {
+      type: "scatter",
+      data: { datasets: [
+        { label: "answered", data: data.points.filter(p => p.ok).map(pt), backgroundColor: css("--accent"),
+          pointRadius: (c) => c.raw && c.raw.p.changed ? 6 : 3.5,
+          borderColor: (c) => c.raw && c.raw.p.changed ? css("--partial") : css("--accent"),
+          borderWidth: (c) => c.raw && c.raw.p.changed ? 2.5 : 0 },
+        { label: "failed", data: data.points.filter(p => !p.ok).map(pt), backgroundColor: css("--wrong"), pointStyle: "crossRot",
+          pointRadius: 6, borderColor: css("--wrong"), borderWidth: 2 },
+      ] },
+      options: { maintainAspectRatio: false, animation: false,
+        scales: { x: { title: { display: true, text: "seconds since first request", color: ink }, ticks: { color: ink }, grid: { color: grid } },
+                  y: { title: { display: true, text: "latency (s)", color: ink }, ticks: { color: ink }, grid: { color: grid }, beginAtZero: true } },
+        plugins: { legend: { labels: { color: ink } },
+          tooltip: { callbacks: { label: (c) => c.raw.p.probe + " · " + c.raw.p.y + "s" + (c.raw.p.fault ? " · fault " + c.raw.p.fault : "") + (c.raw.p.changed ? " · changed" : "") } } },
+        onClick: (_, els) => { if (els[0]) { const p = els[0].element.$context.raw.p; window.open("/api/traces/" + p.trace + "?run_id={{ run.id }}", "_blank"); } } },
+      plugins: [bands],
+    });
+  };
+  draw(); document.addEventListener("themechange", draw);
+  matchMedia("(prefers-color-scheme: dark)").addEventListener("change", draw);
+})();
+</script>
+{% endif %}
+{% endblock %}

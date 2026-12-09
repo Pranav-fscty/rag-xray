@@ -1,0 +1,10 @@
+<div class="loaded">
+  <dl class="kv">
+    <dt>Probe</dt><dd class="mono">{{ t.probe }}</dd>
+    <dt>Status</dt><dd>{{ t.status }}{% if t.error %} · <span class="muted">{{ t.error }}</span>{% endif %} · {{ "%.2f" | format(t.latency_s or 0) }} s{% if t.cache_hit %} · cache hit{% endif %}</dd>
+    {% if t.fault_id %}<dt>Fault</dt><dd><span class="badge v-wrong">{{ t.fault_id }}</span> active during this request</dd>{% endif %}
+    {% if t.question %}<dt>Question</dt><dd>{{ t.question }}</dd>{% endif %}
+    {% if t.answer is not none %}<dt>Answer</dt><dd>{{ t.answer[:600] }}{% if t.answer | length > 600 %}…{% endif %}</dd>{% endif %}
+  </dl>
+  <details><summary class="small">Raw trace JSON</summary><pre>{{ t.raw }}</pre></details>
+</div>

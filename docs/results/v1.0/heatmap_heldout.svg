@@ -1,0 +1,110 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 492 264" font-family="sans-serif" font-size="11">
+<rect width="492" height="264" fill="white"/>
+<text x="183.0" y="62" transform="rotate(-60 183.0 62)">h1 #1</text>
+<rect x="170" y="70" width="24" height="20" fill="#bdbdbd"><title>llm: no_answer</title></rect>
+<rect x="170" y="92" width="24" height="20" fill="#bdbdbd"><title>embedder_family: no_answer</title></rect>
+<rect x="170" y="114" width="24" height="20" fill="#2e7d32"><title>embedder_max_seq_len: correct</title></rect>
+<rect x="170" y="136" width="24" height="20" fill="#2e7d32"><title>top_k: correct</title></rect>
+<rect x="170" y="158" width="24" height="20" fill="#bdbdbd"><title>chunk_size: no_answer</title></rect>
+<rect x="170" y="180" width="24" height="20" fill="#2e7d32"><title>reranker: correct</title></rect>
+<rect x="170" y="202" width="24" height="20" fill="#2e7d32"><title>out_of_corpus_behavior: correct</title></rect>
+<text x="209.0" y="62" transform="rotate(-60 209.0 62)">h1 #2</text>
+<rect x="196" y="70" width="24" height="20" fill="#bdbdbd"><title>llm: no_answer</title></rect>
+<rect x="196" y="92" width="24" height="20" fill="#bdbdbd"><title>embedder_family: no_answer</title></rect>
+<rect x="196" y="114" width="24" height="20" fill="#2e7d32"><title>embedder_max_seq_len: correct</title></rect>
+<rect x="196" y="136" width="24" height="20" fill="#2e7d32"><title>top_k: correct</title></rect>
+<rect x="196" y="158" width="24" height="20" fill="#bdbdbd"><title>chunk_size: no_answer</title></rect>
+<rect x="196" y="180" width="24" height="20" fill="#2e7d32"><title>reranker: correct</title></rect>
+<rect x="196" y="202" width="24" height="20" fill="#2e7d32"><title>out_of_corpus_behavior: correct</title></rect>
+<text x="235.0" y="62" transform="rotate(-60 235.0 62)">h1 #3</text>
+<rect x="222" y="70" width="24" height="20" fill="#bdbdbd"><title>llm: no_answer</title></rect>
+<rect x="222" y="92" width="24" height="20" fill="#bdbdbd"><title>embedder_family: no_answer</title></rect>
+<rect x="222" y="114" width="24" height="20" fill="#2e7d32"><title>embedder_max_seq_len: correct</title></rect>
+<rect x="222" y="136" width="24" height="20" fill="#2e7d32"><title>top_k: correct</title></rect>
+<rect x="222" y="158" width="24" height="20" fill="#bdbdbd"><title>chunk_size: no_answer</title></rect>
+<rect x="222" y="180" width="24" height="20" fill="#2e7d32"><title>reranker: correct</title></rect>
+<rect x="222" y="202" width="24" height="20" fill="#2e7d32"><title>out_of_corpus_behavior: correct</title></rect>
+<text x="261.0" y="62" transform="rotate(-60 261.0 62)">h2 #1</text>
+<rect x="248" y="70" width="24" height="20" fill="#f9a825"><title>llm: partial</title></rect>
+<rect x="248" y="92" width="24" height="20" fill="#bdbdbd"><title>embedder_family: no_answer</title></rect>
+<rect x="248" y="114" width="24" height="20" fill="#2e7d32"><title>embedder_max_seq_len: correct</title></rect>
+<rect x="248" y="136" width="24" height="20" fill="#2e7d32"><title>top_k: correct</title></rect>
+<rect x="248" y="158" width="24" height="20" fill="#bdbdbd"><title>chunk_size: no_answer</title></rect>
+<rect x="248" y="180" width="24" height="20" fill="#bdbdbd"><title>reranker: no_answer</title></rect>
+<rect x="248" y="202" width="24" height="20" fill="#2e7d32"><title>out_of_corpus_behavior: correct</title></rect>
+<text x="287.0" y="62" transform="rotate(-60 287.0 62)">h2 #2</text>
+<rect x="274" y="70" width="24" height="20" fill="#f9a825"><title>llm: partial</title></rect>
+<rect x="274" y="92" width="24" height="20" fill="#bdbdbd"><title>embedder_family: no_answer</title></rect>
+<rect x="274" y="114" width="24" height="20" fill="#2e7d32"><title>embedder_max_seq_len: correct</title></rect>
+<rect x="274" y="136" width="24" height="20" fill="#2e7d32"><title>top_k: correct</title></rect>
+<rect x="274" y="158" width="24" height="20" fill="#bdbdbd"><title>chunk_size: no_answer</title></rect>
+<rect x="274" y="180" width="24" height="20" fill="#bdbdbd"><title>reranker: no_answer</title></rect>
+<rect x="274" y="202" width="24" height="20" fill="#2e7d32"><title>out_of_corpus_behavior: correct</title></rect>
+<text x="313.0" y="62" transform="rotate(-60 313.0 62)">h2 #3</text>
+<rect x="300" y="70" width="24" height="20" fill="#f9a825"><title>llm: partial</title></rect>
+<rect x="300" y="92" width="24" height="20" fill="#bdbdbd"><title>embedder_family: no_answer</title></rect>
+<rect x="300" y="114" width="24" height="20" fill="#2e7d32"><title>embedder_max_seq_len: correct</title></rect>
+<rect x="300" y="136" width="24" height="20" fill="#2e7d32"><title>top_k: correct</title></rect>
+<rect x="300" y="158" width="24" height="20" fill="#bdbdbd"><title>chunk_size: no_answer</title></rect>
+<rect x="300" y="180" width="24" height="20" fill="#bdbdbd"><title>reranker: no_answer</title></rect>
+<rect x="300" y="202" width="24" height="20" fill="#2e7d32"><title>out_of_corpus_behavior: correct</title></rect>
+<text x="339.0" y="62" transform="rotate(-60 339.0 62)">h3 #1</text>
+<rect x="326" y="70" width="24" height="20" fill="#bdbdbd"><title>llm: no_answer</title></rect>
+<rect x="326" y="92" width="24" height="20" fill="#bdbdbd"><title>embedder_family: no_answer</title></rect>
+<rect x="326" y="114" width="24" height="20" fill="#c62828"><title>embedder_max_seq_len: wrong</title></rect>
+<rect x="326" y="136" width="24" height="20" fill="#2e7d32"><title>top_k: correct</title></rect>
+<rect x="326" y="158" width="24" height="20" fill="#bdbdbd"><title>chunk_size: no_answer</title></rect>
+<rect x="326" y="180" width="24" height="20" fill="#2e7d32"><title>reranker: correct</title></rect>
+<rect x="326" y="202" width="24" height="20" fill="#c62828"><title>out_of_corpus_behavior: wrong</title></rect>
+<text x="365.0" y="62" transform="rotate(-60 365.0 62)">h3 #2</text>
+<rect x="352" y="70" width="24" height="20" fill="#c62828"><title>llm: wrong</title></rect>
+<rect x="352" y="92" width="24" height="20" fill="#bdbdbd"><title>embedder_family: no_answer</title></rect>
+<rect x="352" y="114" width="24" height="20" fill="#c62828"><title>embedder_max_seq_len: wrong</title></rect>
+<rect x="352" y="136" width="24" height="20" fill="#2e7d32"><title>top_k: correct</title></rect>
+<rect x="352" y="158" width="24" height="20" fill="#bdbdbd"><title>chunk_size: no_answer</title></rect>
+<rect x="352" y="180" width="24" height="20" fill="#2e7d32"><title>reranker: correct</title></rect>
+<rect x="352" y="202" width="24" height="20" fill="#c62828"><title>out_of_corpus_behavior: wrong</title></rect>
+<text x="391.0" y="62" transform="rotate(-60 391.0 62)">h3 #3</text>
+<rect x="378" y="70" width="24" height="20" fill="#c62828"><title>llm: wrong</title></rect>
+<rect x="378" y="92" width="24" height="20" fill="#bdbdbd"><title>embedder_family: no_answer</title></rect>
+<rect x="378" y="114" width="24" height="20" fill="#c62828"><title>embedder_max_seq_len: wrong</title></rect>
+<rect x="378" y="136" width="24" height="20" fill="#2e7d32"><title>top_k: correct</title></rect>
+<rect x="378" y="158" width="24" height="20" fill="#bdbdbd"><title>chunk_size: no_answer</title></rect>
+<rect x="378" y="180" width="24" height="20" fill="#2e7d32"><title>reranker: correct</title></rect>
+<rect x="378" y="202" width="24" height="20" fill="#c62828"><title>out_of_corpus_behavior: wrong</title></rect>
+<text x="417.0" y="62" transform="rotate(-60 417.0 62)">h4 #1</text>
+<rect x="404" y="70" width="24" height="20" fill="#f9a825"><title>llm: partial</title></rect>
+<rect x="404" y="92" width="24" height="20" fill="#2e7d32"><title>embedder_family: correct</title></rect>
+<rect x="404" y="114" width="24" height="20" fill="#2e7d32"><title>embedder_max_seq_len: correct</title></rect>
+<rect x="404" y="136" width="24" height="20" fill="#2e7d32"><title>top_k: correct</title></rect>
+<rect x="404" y="158" width="24" height="20" fill="#bdbdbd"><title>chunk_size: no_answer</title></rect>
+<rect x="404" y="180" width="24" height="20" fill="#bdbdbd"><title>reranker: no_answer</title></rect>
+<rect x="404" y="202" width="24" height="20" fill="#2e7d32"><title>out_of_corpus_behavior: correct</title></rect>
+<text x="443.0" y="62" transform="rotate(-60 443.0 62)">h4 #2</text>
+<rect x="430" y="70" width="24" height="20" fill="#f9a825"><title>llm: partial</title></rect>
+<rect x="430" y="92" width="24" height="20" fill="#2e7d32"><title>embedder_family: correct</title></rect>
+<rect x="430" y="114" width="24" height="20" fill="#2e7d32"><title>embedder_max_seq_len: correct</title></rect>
+<rect x="430" y="136" width="24" height="20" fill="#2e7d32"><title>top_k: correct</title></rect>
+<rect x="430" y="158" width="24" height="20" fill="#bdbdbd"><title>chunk_size: no_answer</title></rect>
+<rect x="430" y="180" width="24" height="20" fill="#bdbdbd"><title>reranker: no_answer</title></rect>
+<rect x="430" y="202" width="24" height="20" fill="#2e7d32"><title>out_of_corpus_behavior: correct</title></rect>
+<text x="469.0" y="62" transform="rotate(-60 469.0 62)">h4 #3</text>
+<rect x="456" y="70" width="24" height="20" fill="#f9a825"><title>llm: partial</title></rect>
+<rect x="456" y="92" width="24" height="20" fill="#2e7d32"><title>embedder_family: correct</title></rect>
+<rect x="456" y="114" width="24" height="20" fill="#2e7d32"><title>embedder_max_seq_len: correct</title></rect>
+<rect x="456" y="136" width="24" height="20" fill="#2e7d32"><title>top_k: correct</title></rect>
+<rect x="456" y="158" width="24" height="20" fill="#bdbdbd"><title>chunk_size: no_answer</title></rect>
+<rect x="456" y="180" width="24" height="20" fill="#bdbdbd"><title>reranker: no_answer</title></rect>
+<rect x="456" y="202" width="24" height="20" fill="#2e7d32"><title>out_of_corpus_behavior: correct</title></rect>
+<text x="164" y="85" text-anchor="end">llm</text>
+<text x="164" y="107" text-anchor="end">embedder_family</text>
+<text x="164" y="129" text-anchor="end">embedder_max_seq_len</text>
+<text x="164" y="151" text-anchor="end">top_k</text>
+<text x="164" y="173" text-anchor="end">chunk_size</text>
+<text x="164" y="195" text-anchor="end">reranker</text>
+<text x="164" y="217" text-anchor="end">out_of_corpus_behavior</text>
+<rect x="170" y="242" width="12" height="12" fill="#2e7d32"/><text x="186" y="252">correct</text>
+<rect x="260" y="242" width="12" height="12" fill="#f9a825"/><text x="276" y="252">partial</text>
+<rect x="350" y="242" width="12" height="12" fill="#c62828"/><text x="366" y="252">wrong</text>
+<rect x="440" y="242" width="12" height="12" fill="#bdbdbd"/><text x="456" y="252">no_answer</text>
+</svg>

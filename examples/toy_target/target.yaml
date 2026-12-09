@@ -1,0 +1,16 @@
+# Toy target (examples/toy_target/app.py). Known pipeline: used only to test config, adapter and abstain paths.
+name: toy-target
+base_url: http://127.0.0.1:8100
+ask:
+  method: POST
+  path: /v1/query
+  body: {input: {text: "{question}"}, options: {lang: en}}
+  answer: $.data.reply
+  # no citations: the toy target doesn't return any
+health_path: /healthz
+rate_limit_rps: 2.0
+timeout_s: 30
+cache: never_read
+questions: questions.toml
+corpus_dir: corpus
+# hardware and faults omitted: the llm size estimate and the chaos probe abstain with reasons

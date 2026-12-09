@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{% block title %}RAG X-Ray{% endblock %}</title>
+<link rel="stylesheet" href="/static/app.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Ccircle cx='12' cy='12' r='10' fill='none' stroke='%230e6b70' stroke-width='2'/%3E%3Ccircle cx='12' cy='12' r='4' fill='%230e6b70'/%3E%3C/svg%3E">
+<script>try { const t = localStorage.getItem("xray-theme"); if (t) document.documentElement.dataset.theme = t; } catch (e) {}</script>
+<script src="/static/vendor/htmx.min.js" defer></script>
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <a class="brand" href="/"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="5.5" fill="none" stroke="currentColor" stroke-width="1.5" opacity=".55"/><circle cx="12" cy="12" r="2" fill="currentColor"/></svg><span>RAG X-Ray</span></a>
+  <nav aria-label="Main">
+    <a href="/" {% if page == 'runs' %}aria-current="page"{% endif %}>Runs</a>
+    <a href="/scan/new" {% if page == 'new_scan' %}aria-current="page"{% endif %}>New scan</a>
+    <a href="/scorecard" {% if page == 'scorecard' %}aria-current="page"{% endif %}>Scorecard</a>
+    <a href="/compare" {% if page == 'compare' %}aria-current="page"{% endif %}>Compare</a>
+    <a href="/docs">API</a>
+  </nav>
+  <button class="theme" type="button" onclick="toggleTheme()" aria-label="Toggle light or dark theme">Theme</button>
+</div></header>
+<main class="wrap">{% block main %}{% endblock %}</main>
+<footer class="wrap">RAG X-Ray {{ version }} · black-box: probes never read the target's code, config or manifest. Confidence scores are uncalibrated heuristics.</footer>
+<script>
+function toggleTheme() {
+  const root = document.documentElement;
+  const dark = root.dataset.theme ? root.dataset.theme === "dark" : matchMedia("(prefers-color-scheme: dark)").matches;
+  root.dataset.theme = dark ? "light" : "dark";
+  try { localStorage.setItem("xray-theme", root.dataset.theme); } catch (e) {}
+  document.dispatchEvent(new Event("themechange"));
+}
+</script>
+{% block scripts %}{% endblock %}
+</body>
+</html>

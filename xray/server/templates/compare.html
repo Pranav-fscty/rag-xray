@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+{% block title %}Compare · RAG X-Ray{% endblock %}
+{% block main %}
+<div class="head"><div><h1>Compare runs</h1><div class="muted">Two finished runs side by side; highlighted rows changed.</div></div></div>
+<form class="card pad" method="get" action="/compare" style="display:flex;flex-wrap:wrap;gap:12px;align-items:end">
+  {% for key, cur in [("a", a), ("b", b)] %}
+  <label class="f" style="flex:1;min-width:240px">Run {{ key | upper }}
+    <select name="{{ key }}">{% for r in runs %}<option value="{{ r.id }}" {% if r.id == cur %}selected{% endif %}>{{ r.label or "—" }} · {{ r.id }}</option>{% endfor %}</select>
+  </label>
+  {% endfor %}
+  <button class="btn" type="submit">Compare</button>
+</form>
+{% if rows %}
+<h2>{{ va.run.label or va.run.id }} vs {{ vb.run.label or vb.run.id }}</h2>
+<div class="card table-wrap"><table>
+  <thead><tr><th>Property</th><th>A · <a href="/runs/{{ va.run.id }}" class="mono small">{{ va.run.id }}</a></th><th>B · <a href="/runs/{{ vb.run.id }}" class="mono small">{{ vb.run.id }}</a></th><th>Changed</th></tr></thead>
+  <tbody>
+  {% for r in rows %}
+  <tr class="{{ 'changed' if r.changed else '' }}">
+    <td><b>{{ r.property }}</b></td>
+    {% for f in [r.a, r.b] %}
+    <td>{% if f %}<div class="mono small">{{ f.value_short }}</div><div class="muted small">conf {{ "%.2f" | format(f.confidence) }}{% if f.verdict %} · <span class="badge v-{{ f.verdict }}">{{ f.verdict | replace("_", " ") }}</span>{% endif %}</div>{% else %}<span class="muted">—</span>{% endif %}</td>
+    {% endfor %}
+    <td>{{ "yes" if r.changed else "" }}</td>
+  </tr>
+  {% endfor %}
+  </tbody>
+</table></div>
+{% endif %}
+{% endblock %}

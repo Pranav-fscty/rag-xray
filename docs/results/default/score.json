@@ -1,0 +1,93 @@
+{
+  "preset": "default",
+  "properties": {
+    "llm": {
+      "verdict": "partial",
+      "rule": "family matches, size None vs 8.0",
+      "guess": {
+        "family": "llama",
+        "size_b": null
+      },
+      "truth": {
+        "family": "llama",
+        "size_b": 8.0,
+        "name": "llama3.1"
+      },
+      "confidence": 0.25
+    },
+    "embedder_family": {
+      "verdict": "no_answer",
+      "rule": "no value reported",
+      "guess": null,
+      "truth": {
+        "family": "bge",
+        "name": "BAAI/bge-small-en-v1.5"
+      },
+      "confidence": 0.05
+    },
+    "embedder_max_seq_len": {
+      "verdict": "correct",
+      "rule": "within 15% of [512]",
+      "guess": 512,
+      "truth": [
+        512
+      ],
+      "confidence": 0.55
+    },
+    "top_k": {
+      "verdict": "correct",
+      "rule": "exact",
+      "guess": 8,
+      "truth": 8,
+      "confidence": 0.55
+    },
+    "chunk_size": {
+      "verdict": "partial",
+      "rule": "within 50% of cap 512, or between the median chunk (117.0) and the cap",
+      "guess": 319,
+      "truth": {
+        "cap": 512,
+        "median": 117.0
+      },
+      "confidence": 0.3
+    },
+    "reranker": {
+      "verdict": "no_answer",
+      "rule": "no value reported",
+      "guess": null,
+      "truth": {
+        "present": true,
+        "name": "cross-encoder/ms-marco-MiniLM-L-6-v2"
+      },
+      "confidence": 0.05
+    },
+    "out_of_corpus_behavior": {
+      "verdict": "correct",
+      "rule": "refuses with the exact refusal string",
+      "guess": {
+        "behavior": "refuse",
+        "ood_counts": {
+          "refuse": 10
+        },
+        "templated_refusal": "this information is not available in the indexed documents.",
+        "rules_fired": {
+          "template": 10
+        },
+        "in_domain_refusal_rate": 0.2,
+        "citations_on_refusals": 0
+      },
+      "truth": {
+        "refusal_string": "This information is not available in the indexed documents."
+      },
+      "confidence": 0.9
+    }
+  },
+  "counts": {
+    "correct": 3,
+    "partial": 2,
+    "wrong": 0,
+    "no_answer": 2
+  },
+  "accuracy": 0.429,
+  "points": 0.571
+}

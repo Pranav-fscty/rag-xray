@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+{% block title %}New scan · RAG X-Ray{% endblock %}
+{% block main %}
+<div class="head"><div><h1>New scan</h1><div class="muted">Targets come from <code>server.allowed_targets</code>; anything else is refused.</div></div></div>
+{% if error %}<p class="error" role="alert">{{ error }}</p>{% endif %}
+<form class="grid card pad" method="post" action="/scan/new">
+  <label class="f">Target
+    <select name="target_url" required>{% for t in targets %}<option>{{ t }}</option>{% endfor %}</select>
+  </label>
+  <fieldset><legend>Probes</legend>
+    <div class="checks">
+    {% for name, cls in probes.items() %}
+      <label><input type="checkbox" name="probes" value="{{ name }}" checked>
+        <span><b class="mono">{{ name }}</b> <span class="muted small">v{{ cls.version }}</span><small>{{ cls.properties_targeted | join(", ") }}</small></span></label>
+    {% endfor %}
+    </div>
+  </fieldset>
+  <label class="f">Preset label <small>Free text, used to group runs on the scorecard and in Compare (e.g. "baseline", "reranker-on").</small>
+    <input type="text" name="preset_label" maxlength="60" placeholder="baseline">
+  </label>
+  <label class="f">Ground-truth manifest <small>Optional. Only used to score the run after it finishes; probes never see it.</small>
+    <select name="manifest_path"><option value="">none (unscored)</option>{% for m in manifests %}<option>{{ m }}</option>{% endfor %}</select>
+  </label>
+  <div><button class="btn" type="submit">Start scan</button></div>
+</form>
+{% endblock %}

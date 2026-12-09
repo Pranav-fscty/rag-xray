@@ -1,0 +1,31 @@
+# The AI Compliance Copilot (FastAPI + Chroma + Ollama, docker compose), as deployed in the lab.
+# Reproduces the pre-v1.0 xray.toml setup exactly (same requests, same replay keys).
+name: compliance-copilot
+base_url: http://localhost:8000
+ask:
+  method: POST
+  path: /ask
+  body: {question: "{question}"}
+  answer: $.answer
+  citations: $.citations
+  citation_id_fields: [source, section]   # every citation is {source, section}
+health_path: /health
+rate_limit_rps: 2.0
+concurrency: 1
+timeout_s: 180
+max_retries: 2
+cache: never_read
+corpus_dir: ../../xray-corpus/compliance-copilot   # local copy of the public source documents (laws, circulars); adjust
+questions: india_tax          # built-in profile: Indian income tax / GST / RBI questions + out-of-domain ones
+hardware:                     # NVIDIA RTX 4050 Laptop GPU: 96-bit GDDR6 @ 16 Gbps = 192 GB/s, 6 GB
+  gpu_vram_gb: 6
+  gpu_mem_bandwidth_gbps: 192
+  ram_bandwidth_gbps: 38.4      # one DDR5 SO-DIMM (single channel, 64-bit) running at 4800 MT/s: 4800e6 x 8 B = 38.4 GB/s peak
+faults:
+  enabled: true               # also needs `xray scan --allow-faults`
+  container_prefix: compliance-copilot-
+  roles:
+    api: compliance-copilot-api-1
+    llm_server: compliance-copilot-ollama-1
+    vector_store: compliance-copilot-chroma-1
+    control: compliance-copilot-mlflow-1

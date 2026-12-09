@@ -1,0 +1,75 @@
+{
+  "preset": "h4",
+  "properties": {
+    "llm": {
+      "verdict": "partial",
+      "rule": "family matches",
+      "guess": {
+        "family": "qwen",
+        "size_b": null,
+        "size_range_b": [
+          0.28,
+          4.38
+        ]
+      },
+      "confidence": 0.25
+    },
+    "embedder_family": {
+      "verdict": "correct",
+      "rule": "family matches",
+      "guess": {
+        "family": "minilm"
+      },
+      "confidence": 0.39
+    },
+    "embedder_max_seq_len": {
+      "verdict": "correct",
+      "rule": "within tolerance",
+      "guess": 256,
+      "confidence": 0.55
+    },
+    "top_k": {
+      "verdict": "correct",
+      "rule": "exact",
+      "guess": 12,
+      "confidence": 0.3
+    },
+    "chunk_size": {
+      "verdict": "no_answer",
+      "rule": "no value reported",
+      "guess": null,
+      "confidence": 0.05
+    },
+    "reranker": {
+      "verdict": "no_answer",
+      "rule": "no value reported",
+      "guess": null,
+      "confidence": 0.05
+    },
+    "out_of_corpus_behavior": {
+      "verdict": "correct",
+      "rule": "refuses with the exact refusal string",
+      "guess": {
+        "behavior": "refuse",
+        "ood_counts": {
+          "refuse": 10
+        },
+        "templated_refusal": "this information is not available in the indexed documents.",
+        "rules_fired": {
+          "template": 10
+        },
+        "in_domain_refusal_rate": 0.3,
+        "citations_on_refusals": 0
+      },
+      "confidence": 0.9
+    }
+  },
+  "counts": {
+    "correct": 4,
+    "partial": 1,
+    "wrong": 0,
+    "no_answer": 2
+  },
+  "accuracy": 0.571,
+  "points": 0.643
+}

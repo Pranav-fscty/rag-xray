@@ -1,0 +1,44 @@
+{
+  "target": "http://localhost:8000",
+  "run_id": "20261204-203048-50e7ed",
+  "started_at": "2026-12-04T15:00:48.078100Z",
+  "finished_at": "2026-12-04T15:01:41.344811Z",
+  "replay_of": null,
+  "findings": [
+    {
+      "property": "top_k",
+      "value": 8,
+      "confidence": 0.3,
+      "method": "max citation count over in-corpus questions + LLM's own passage count",
+      "evidence": [
+        "ad9d45d95dca",
+        "b152e71c74d1",
+        "e0b8a77ec985",
+        "19b09f297855",
+        "17c30f535b75",
+        "06224ab9eeda",
+        "fcd6cdd4c3be",
+        "6d751aafb981"
+      ],
+      "notes": "citation counts [5, 5, 6, 7, 8, 8] over 6 replies (max 8 in 2); replies with duplicate citations: 0; LLM-reported passage counts [4, 3]. Count varies: a score threshold or de-duplication trims citations, so k >= max seen. If citations are de-duplicated per document/section, k can be larger than any count seen.",
+      "confirmations": []
+    },
+    {
+      "property": "chunk_size",
+      "value": null,
+      "confidence": 0.05,
+      "method": "verbatim passage copy in anchored pieces",
+      "evidence": [
+        "f026b98ae653",
+        "c857cd498479",
+        "c31be5fbaf01"
+      ],
+      "notes": "3 passages, 0 timeouts; no copy started with the cited passage text (LLM refused, paraphrased or the passage was not in its context).",
+      "confirmations": []
+    }
+  ],
+  "probe_versions": {
+    "context": "0.2.0"
+  },
+  "confidence_scale": "uncalibrated: heuristic 0-1 scores, not probabilities; not yet checked against ground truth"
+}

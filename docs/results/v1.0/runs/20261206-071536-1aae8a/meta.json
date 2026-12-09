@@ -1,0 +1,18 @@
+{
+  "run_id": "20261206-071536-1aae8a",
+  "target": "http://localhost:8000",
+  "target_name": "compliance-copilot",
+  "probes": [
+    "baseline",
+    "llm",
+    "retrieval",
+    "context",
+    "chaos"
+  ],
+  "label": "h4",
+  "manifest": "h4.json",
+  "faults_enabled": true,
+  "use_cache": false,
+  "target_dir": "targets",
+  "created_at": "2026-12-06T01:45:36.553202+00:00"
+}

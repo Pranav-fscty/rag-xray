@@ -1,0 +1,121 @@
+{
+  "generated_at": "2026-12-04T22:14:04Z",
+  "git_commit": {
+    "unavailable": "FileNotFoundError: [Errno 2] No such file or directory: 'git'"
+  },
+  "git_dirty": {
+    "unavailable": "FileNotFoundError: [Errno 2] No such file or directory: 'git'"
+  },
+  "preset": "h3",
+  "pipeline": {
+    "ingest": {
+      "source_format": "markdown",
+      "domains": [
+        "income_tax",
+        "gst",
+        "rbi"
+      ],
+      "excluded_sources": [
+        "Circular_No__236302024_GST.md",
+        "Circular_No__237312024_GST.md"
+      ]
+    },
+    "chunking": {
+      "strategy": "heading_then_tokens",
+      "size_tokens": 1024,
+      "overlap_tokens": 128,
+      "tokenizer": "nomic-ai/nomic-embed-text-v1.5",
+      "min_section_chars": 50
+    },
+    "embedding": {
+      "backend": "ollama",
+      "model": "nomic-embed-text",
+      "normalized": true,
+      "query_prefix": "search_query: ",
+      "doc_prefix": "search_document: ",
+      "ollama_digest": "0a109f422b47e3a30ba2b10eca18548e944e8a23073ee3f3e947efcf3c45e59f"
+    },
+    "vector_store": {
+      "engine": "chroma",
+      "version": "0.5.3",
+      "distance": "cosine",
+      "index": "hnsw",
+      "hnsw_search_ef": 100,
+      "mode": "server"
+    },
+    "retrieval": {
+      "top_k": 3,
+      "metadata_filter": "law_type, only when the client passes it",
+      "hybrid": false,
+      "query_rewriting": false,
+      "reranker": "none",
+      "rerank_fetch_k": null
+    },
+    "generation": {
+      "llm": "granite3.3:2b",
+      "llm_digest": "07bd1f170855240f9e162bf54ea494a8bc1c73d8cbd1365d7fccbeb7d2504947",
+      "temperature": 0,
+      "num_ctx": 8192,
+      "max_tokens": 1024,
+      "think": false,
+      "prompt_template": "You are a legal compliance assistant for Indian law.\nAnswer the question using ONLY the context provided below.\nIf the answer is not in the context, say \"This information is not available in the indexed documents.\"\nDo NOT use any outside knowledge or training data.\n\nContext:\n{context}\n\nQuestion: {question}\n\nAnswer:",
+      "prompt_sha256": "568db7cca797bdfc58c39b0831606e88b1030a1912060ab2a684e7410706793f",
+      "context_order": "retrieval rank, chunks joined by blank lines, no headings",
+      "refusal_string": "This information is not available in the indexed documents."
+    },
+    "citations": "(source, section) of every chunk put in the prompt, deduplicated; empty list when the answer is the refusal",
+    "api": {
+      "endpoints": [
+        "POST /ask",
+        "POST /compare",
+        "POST /simplify",
+        "GET /health"
+      ],
+      "debug_endpoints_enabled": false
+    }
+  },
+  "chunks": {
+    "income_tax": {
+      "chunks": 86,
+      "sources": [
+        "income_tax_act.md"
+      ],
+      "tokens_median": 261.0,
+      "tokens_max": 888
+    },
+    "gst": {
+      "chunks": 521,
+      "sources": [
+        "CGST-Act-Updated-31082021.md",
+        "Circular_235_29_2024_GST.md",
+        "Circular_246_03_2025_GST.md",
+        "Circular_247_04_2025_GST.md",
+        "Circular_249_06_2025_GST.md"
+      ],
+      "tokens_median": 177,
+      "tokens_max": 901
+    },
+    "rbi": {
+      "chunks": 667,
+      "sources": [
+        "RBI-1.md",
+        "RBI-2.md",
+        "RBI-3.md",
+        "RBI-4.md",
+        "RBI-5.md",
+        "RBI-6.md"
+      ],
+      "tokens_median": 95,
+      "tokens_max": 1016
+    }
+  },
+  "index": {
+    "collection": "compliance_nomic_c1024",
+    "count": 1274,
+    "metadata": {
+      "hnsw:search_ef": 100,
+      "hnsw:space": "cosine"
+    },
+    "embedding_dim": 768
+  }
+}

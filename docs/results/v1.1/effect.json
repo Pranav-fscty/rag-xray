@@ -1,0 +1,74 @@
+{
+  "generated_by": "scripts/v11_effect.py",
+  "post_hoc": true,
+  "changed_cells": [
+    {
+      "run_id": "20261206-070935-473cb2",
+      "preset": "h3",
+      "rep": 2,
+      "property": "llm",
+      "v1.0": "wrong",
+      "v1.1": "no_answer"
+    },
+    {
+      "run_id": "20261206-152752-64aa12",
+      "preset": "h3",
+      "rep": 3,
+      "property": "llm",
+      "v1.0": "wrong",
+      "v1.1": "no_answer"
+    }
+  ],
+  "heldout": {
+    "v1.0": {
+      "cells": 84,
+      "correct": 39,
+      "partial": 6,
+      "wrong": 8,
+      "no_answer": 31,
+      "answered": 53,
+      "coverage": 0.631,
+      "accuracy": 0.464,
+      "precision_strict": 0.736,
+      "precision_half": 0.792
+    },
+    "v1.1": {
+      "cells": 84,
+      "correct": 39,
+      "partial": 6,
+      "wrong": 6,
+      "no_answer": 33,
+      "answered": 51,
+      "coverage": 0.607,
+      "accuracy": 0.464,
+      "precision_strict": 0.765,
+      "precision_half": 0.824
+    }
+  },
+  "dev": {
+    "v1.0": {
+      "cells": 105,
+      "correct": 52,
+      "partial": 17,
+      "wrong": 2,
+      "no_answer": 34,
+      "answered": 71,
+      "coverage": 0.676,
+      "accuracy": 0.495,
+      "precision_strict": 0.732,
+      "precision_half": 0.852
+    },
+    "v1.1": {
+      "cells": 105,
+      "correct": 52,
+      "partial": 17,
+      "wrong": 2,
+      "no_answer": 34,
+      "answered": 71,
+      "coverage": 0.676,
+      "accuracy": 0.495,
+      "precision_strict": 0.732,
+      "precision_half": 0.852
+    }
+  }
+}

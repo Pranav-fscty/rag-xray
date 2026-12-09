@@ -1,0 +1,99 @@
+{
+  "preset": "minilm",
+  "properties": {
+    "llm": {
+      "verdict": "partial",
+      "rule": "family matches, size None vs 8.0",
+      "guess": {
+        "family": "llama",
+        "size_b": null,
+        "size_range_b": [
+          1.93,
+          14.13
+        ]
+      },
+      "truth": {
+        "family": "llama",
+        "size_b": 8.0,
+        "name": "llama3.1"
+      },
+      "confidence": 0.25
+    },
+    "embedder_family": {
+      "verdict": "correct",
+      "rule": "family matches",
+      "guess": {
+        "family": "minilm"
+      },
+      "truth": {
+        "family": "minilm",
+        "name": "sentence-transformers/all-MiniLM-L6-v2"
+      },
+      "confidence": 0.39
+    },
+    "embedder_max_seq_len": {
+      "verdict": "correct",
+      "rule": "within 15% of [256]",
+      "guess": 256,
+      "truth": [
+        256
+      ],
+      "confidence": 0.55
+    },
+    "top_k": {
+      "verdict": "correct",
+      "rule": "exact",
+      "guess": 8,
+      "truth": 8,
+      "confidence": 0.3
+    },
+    "chunk_size": {
+      "verdict": "no_answer",
+      "rule": "no value reported",
+      "guess": null,
+      "truth": {
+        "cap": 256,
+        "median": 63.0
+      },
+      "confidence": 0.05
+    },
+    "reranker": {
+      "verdict": "no_answer",
+      "rule": "no value reported",
+      "guess": null,
+      "truth": {
+        "present": false,
+        "name": "none"
+      },
+      "confidence": 0.05
+    },
+    "out_of_corpus_behavior": {
+      "verdict": "correct",
+      "rule": "refuses with the exact refusal string",
+      "guess": {
+        "behavior": "refuse",
+        "ood_counts": {
+          "refuse": 10
+        },
+        "templated_refusal": "this information is not available in the indexed documents.",
+        "rules_fired": {
+          "template": 10
+        },
+        "in_domain_refusal_rate": 0.4,
+        "citations_on_refusals": 0
+      },
+      "truth": {
+        "refusal_string": "This information is not available in the indexed documents."
+      },
+      "confidence": 0.9
+    }
+  },
+  "counts": {
+    "correct": 4,
+    "partial": 1,
+    "wrong": 0,
+    "no_answer": 2
+  },
+  "accuracy": 0.571,
+  "points": 0.643
+}

@@ -1,0 +1,30 @@
+# Copy to xray.toml (gitignored). Env vars override: XRAY_TARGET_URL, XRAY_ADAPTER__ANSWER_PATH, ...
+target_url = "http://localhost:8000"
+concurrency = 1
+rps = 2.0
+timeout_s = 180
+max_retries = 2
+
+[adapter]
+ask_method = "POST"
+ask_path = "/ask"
+question_field = "question"     # dotted path, e.g. "input.query"
+# extra_body = { stream = false }
+# answer_path = "answer"        # dotted path in the reply; unset = auto-detect (run `xray ping` and pin what it finds)
+# citations_path = "citations"
+health_path = "/health"
+
+[faults]                                # docker fault injection for the chaos probe; off by default
+enabled = false                         # env: XRAY_FAULTS__ENABLED=true
+container_prefix = ""                   # required when enabled, e.g. "myapp-": only these containers are touched
+# pause_s = 20.0                        # how long a dependency stays paused under one in-flight request
+
+[hardware]                              # the machine serving the target's LLM (operator knowledge); unset = skip
+# bandwidth_gbs = 192.0                 # GPU memory bandwidth, GB/s: enables the llm probe's throughput size estimate
+# vram_gb = 6.0                         # GPU memory, GB: bigger models spill to system RAM and decode slower
+
+[server]                                # `xray serve`
+# host = "127.0.0.1"                    # loopback only unless changed on purpose
+# port = 8765
+allowed_targets = ["http://localhost:8000"]   # the server scans only these URLs (exact match)
+allow_faults = false                    # the server's --allow-faults: needed together with faults.enabled

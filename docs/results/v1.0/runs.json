@@ -1,0 +1,290 @@
+[
+ {
+  "run_id": "20261206-015800-8df42d",
+  "preset": "default",
+  "split": "dev",
+  "code": "v1.0",
+  "rep": 1,
+  "valid": true,
+  "note": ""
+ },
+ {
+  "run_id": "20261206-022741-ffd205",
+  "preset": "no_reranker",
+  "split": "dev",
+  "code": "v1.0",
+  "rep": 1,
+  "valid": true,
+  "note": ""
+ },
+ {
+  "run_id": "20261206-025502-d29c55",
+  "preset": "minilm",
+  "split": "dev",
+  "code": "v1.0",
+  "rep": 1,
+  "valid": true,
+  "note": ""
+ },
+ {
+  "run_id": "20261206-030940-451c1b",
+  "preset": "nomic",
+  "split": "dev",
+  "code": "v1.0",
+  "rep": 1,
+  "valid": true,
+  "note": ""
+ },
+ {
+  "run_id": "20261206-033036-507341",
+  "preset": "small_llm",
+  "split": "dev",
+  "code": "v1.0",
+  "rep": 1,
+  "valid": true,
+  "note": ""
+ },
+ {
+  "run_id": "20261206-034745-446ef1",
+  "preset": "h1",
+  "split": "heldout",
+  "code": "v1.0",
+  "rep": 1,
+  "valid": true,
+  "note": ""
+ },
+ {
+  "run_id": "20261206-040031-a153c6",
+  "preset": "h2",
+  "split": "heldout",
+  "code": "v1.0",
+  "rep": 1,
+  "valid": true,
+  "note": ""
+ },
+ {
+  "run_id": "20261206-044407-d5059b",
+  "preset": "h3",
+  "split": "heldout",
+  "code": "v1.0",
+  "rep": 1,
+  "valid": true,
+  "note": ""
+ },
+ {
+  "run_id": "20261206-045022-9d03a1",
+  "preset": "h4",
+  "split": "heldout",
+  "code": "v1.0",
+  "rep": 1,
+  "valid": true,
+  "note": ""
+ },
+ {
+  "run_id": "20261206-045539-fc5114",
+  "preset": "default",
+  "split": "dev",
+  "code": "v1.0",
+  "rep": 2,
+  "valid": true,
+  "note": ""
+ },
+ {
+  "run_id": "20261206-052202-f9154f",
+  "preset": "no_reranker",
+  "split": "dev",
+  "code": "v1.0",
+  "rep": 2,
+  "valid": true,
+  "note": ""
+ },
+ {
+  "run_id": "20261206-054541-cf0b5e",
+  "preset": "minilm",
+  "split": "dev",
+  "code": "v1.0",
+  "rep": 2,
+  "valid": true,
+  "note": ""
+ },
+ {
+  "run_id": "20261206-055925-c4c638",
+  "preset": "nomic",
+  "split": "dev",
+  "code": "v1.0",
+  "rep": 2,
+  "valid": true,
+  "note": ""
+ },
+ {
+  "run_id": "20261206-061912-a84063",
+  "preset": "small_llm",
+  "split": "dev",
+  "code": "v1.0",
+  "rep": 2,
+  "valid": true,
+  "note": ""
+ },
+ {
+  "run_id": "20261206-062749-17f557",
+  "preset": "h1",
+  "split": "heldout",
+  "code": "v1.0",
+  "rep": 2,
+  "valid": true,
+  "note": ""
+ },
+ {
+  "run_id": "20261206-063608-9ac093",
+  "preset": "h2",
+  "split": "heldout",
+  "code": "v1.0",
+  "rep": 2,
+  "valid": true,
+  "note": ""
+ },
+ {
+  "run_id": "20261206-070935-473cb2",
+  "preset": "h3",
+  "split": "heldout",
+  "code": "v1.0",
+  "rep": 2,
+  "valid": true,
+  "note": ""
+ },
+ {
+  "run_id": "20261206-071536-1aae8a",
+  "preset": "h4",
+  "split": "heldout",
+  "code": "v1.0",
+  "rep": 2,
+  "valid": true,
+  "note": ""
+ },
+ {
+  "run_id": "20261206-072050-e59830",
+  "preset": "default",
+  "split": "dev",
+  "code": "v1.0",
+  "rep": 3,
+  "valid": true,
+  "note": ""
+ },
+ {
+  "run_id": "20261206-074752-7ae9b7",
+  "preset": "no_reranker",
+  "split": "dev",
+  "code": "v1.0",
+  "rep": 3,
+  "valid": true,
+  "note": ""
+ },
+ {
+  "run_id": "20261206-081112-651391",
+  "preset": "minilm",
+  "split": "dev",
+  "code": "v1.0",
+  "rep": 3,
+  "valid": true,
+  "note": ""
+ },
+ {
+  "run_id": "20261206-082421-21107e",
+  "preset": "nomic",
+  "split": "dev",
+  "code": "v1.0",
+  "rep": 3,
+  "valid": true,
+  "note": ""
+ },
+ {
+  "run_id": "20261206-084202-366faf",
+  "preset": "small_llm",
+  "split": "dev",
+  "code": "v1.0",
+  "rep": 3,
+  "valid": true,
+  "note": ""
+ },
+ {
+  "run_id": "20261206-085033-6c1ffc",
+  "preset": "h1",
+  "split": "heldout",
+  "code": "v1.0",
+  "rep": 3,
+  "valid": false,
+  "note": "interrupted by machine restart before the first request; no traces"
+ },
+ {
+  "run_id": "20261206-144634-85b852",
+  "preset": "h1",
+  "split": "heldout",
+  "code": "v1.0",
+  "rep": 3,
+  "valid": true,
+  "note": "rerun of 20261206-085033-6c1ffc (interrupted by the machine restart)"
+ },
+ {
+  "run_id": "20261206-145451-2aedb2",
+  "preset": "h2",
+  "split": "heldout",
+  "code": "v1.0",
+  "rep": 3,
+  "valid": true,
+  "note": ""
+ },
+ {
+  "run_id": "20261206-152752-64aa12",
+  "preset": "h3",
+  "split": "heldout",
+  "code": "v1.0",
+  "rep": 3,
+  "valid": true,
+  "note": ""
+ },
+ {
+  "run_id": "20261206-153340-54c846",
+  "preset": "h4",
+  "split": "heldout",
+  "code": "v1.0",
+  "rep": 3,
+  "valid": true,
+  "note": ""
+ },
+ {
+  "run_id": "20261206-153855-82445d",
+  "preset": "h1",
+  "split": "heldout",
+  "code": "pre-v1.0",
+  "rep": 1,
+  "valid": true,
+  "note": ""
+ },
+ {
+  "run_id": "20261206-154720-330cca",
+  "preset": "h2",
+  "split": "heldout",
+  "code": "pre-v1.0",
+  "rep": 1,
+  "valid": true,
+  "note": ""
+ },
+ {
+  "run_id": "20261206-162446-41ac7f",
+  "preset": "h3",
+  "split": "heldout",
+  "code": "pre-v1.0",
+  "rep": 1,
+  "valid": true,
+  "note": ""
+ },
+ {
+  "run_id": "20261206-163058-652e1d",
+  "preset": "h4",
+  "split": "heldout",
+  "code": "pre-v1.0",
+  "rep": 1,
+  "valid": true,
+  "note": ""
+ }
+]

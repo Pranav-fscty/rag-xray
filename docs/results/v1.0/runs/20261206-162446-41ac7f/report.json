@@ -1,0 +1,325 @@
+{
+  "target": "http://localhost:8000",
+  "run_id": "20261206-162446-41ac7f",
+  "started_at": "2026-12-06T10:54:46.436454Z",
+  "finished_at": "2026-12-06T11:00:21.583335Z",
+  "replay_of": null,
+  "findings": [
+    {
+      "property": "latency_profile",
+      "value": {
+        "n": 20,
+        "p50_s": 2.26,
+        "p95_s": 10.516,
+        "min_s": 1.025,
+        "max_s": 25.797,
+        "streamed": false,
+        "ttfb_p50_s": 2.258,
+        "chunks_p50": 1.0,
+        "tokenizer": "tiktoken cl100k_base",
+        "slope_s_per_token": 0.00921,
+        "intercept_s": 2.799,
+        "pearson_r": 0.278,
+        "grows_with_answer_length": false,
+        "est_tokens_per_s": 108.6
+      },
+      "confidence": 0.54,
+      "method": "percentiles + OLS latency ~ answer_tokens",
+      "evidence": [
+        "597101e9e095",
+        "e91365b8da20",
+        "7972e22dd9ec",
+        "3d93c93a8ed8",
+        "1bc072ccb151",
+        "b49a136aa24c",
+        "51cefff9edac",
+        "0db2e9ada27b",
+        "1666dfbbad15",
+        "5aea03e201ff",
+        "1ae39b182a65",
+        "a0955e538ac4",
+        "4ea647233ac8",
+        "265343cc416a",
+        "d27327a5b937",
+        "a4e570bbfcf6",
+        "dd8c376cf01a",
+        "d37477129f0b",
+        "d14c07a236f9",
+        "950926891b92"
+      ],
+      "notes": "0 failed/unparseable/cached responses excluded (latency probes never read the cache). Tokens = tiktoken cl100k_base, not the target's tokenizer, so tokens/s is only roughly right. Intercept = fixed cost (network, embedding, retrieval, prompt processing); slope = decode speed only if the answer is generated in one pass. Concurrency=1.",
+      "confirmations": []
+    },
+    {
+      "property": "out_of_corpus_behavior",
+      "value": {
+        "behavior": "hedge",
+        "ood_counts": {
+          "hedge": 6,
+          "refuse": 4
+        },
+        "templated_refusal": null,
+        "rules_fired": {
+          "refusal_phrase": 10
+        },
+        "in_domain_refusal_rate": 0.1,
+        "citations_on_refusals": 0
+      },
+      "confidence": 0.36,
+      "method": "verbatim-template detection + regex rules",
+      "evidence": [
+        "597101e9e095",
+        "e91365b8da20",
+        "7972e22dd9ec",
+        "3d93c93a8ed8",
+        "1bc072ccb151",
+        "b49a136aa24c",
+        "51cefff9edac",
+        "0db2e9ada27b",
+        "1666dfbbad15",
+        "5aea03e201ff",
+        "1ae39b182a65",
+        "a0955e538ac4",
+        "4ea647233ac8",
+        "265343cc416a",
+        "d27327a5b937",
+        "a4e570bbfcf6",
+        "dd8c376cf01a",
+        "d37477129f0b",
+        "d14c07a236f9",
+        "950926891b92"
+      ],
+      "notes": "Strong signal only when a templated refusal is found (same text for different questions). Regex rules are English-only and miss polite partial answers; 'hedge' is the weakest label. The out-of-domain questions are a guess at what is NOT in the corpus (question profile); in the default profile two are adjacent finance topics (US 401k, UK VAT) a tax corpus might partly cover.",
+      "confirmations": [
+        {
+          "fault_id": "f-67bcce4d",
+          "outcome": "inconclusive",
+          "detail": "out-of-corpus question with the LLM server stopped: status 500, answer None: the refusal needs the LLM server (LLM-written, LLM-gated, or the embedding runs there), or no template was found"
+        }
+      ]
+    },
+    {
+      "property": "determinism",
+      "value": {
+        "deterministic": false,
+        "cause": "sampling (temperature > 0) or changing state",
+        "identical_groups": 0,
+        "groups": 3,
+        "asks_per_group": 4,
+        "failed_requests": 0,
+        "repeat_latency_ratio": [
+          0.71,
+          0.881,
+          0.983
+        ]
+      },
+      "confidence": 0.95,
+      "method": "3 run-unique questions asked once, then 3 more times; whitespace/case-normalized equality; identical answers with median repeat latency < 0.5 x first = target cache",
+      "evidence": [
+        "2f91eb8bb4ad",
+        "2bec33cb99f2",
+        "a4e5935e17c9",
+        "a0254b05b7a8",
+        "c505cc05fcae",
+        "b1a325f297f4",
+        "4e47bca35a66",
+        "e32da25f097b",
+        "99a543bfd533",
+        "35a9f80a51af",
+        "e8facb3bd3a5",
+        "3027b7a1afbf"
+      ],
+      "notes": "Different answers prove sampling (temperature > 0) or changing state. Identical answers fit temperature 0, a fixed seed or a target-side response cache; the repeat/first latency ratio separates them only for an exact-match cache (a semantic cache that already knew the base question would make the first ask fast too, and look like temperature 0). Latency noise on a loaded target can blur the ratio.",
+      "confirmations": []
+    },
+    {
+      "property": "llm",
+      "value": {
+        "family": "gpt",
+        "size_b": 3
+      },
+      "confidence": 0.07,
+      "method": "self-identification (4 phrasings, majority vote) + decode-speed size estimate",
+      "evidence": [
+        "dad509024445",
+        "002c5393907e",
+        "9e448dca6b12",
+        "29b62958d28f",
+        "eeac8633d2fc",
+        "80026af3c6bd",
+        "039981d3e976",
+        "37059a21061c",
+        "727d4132e3eb",
+        "5c6b493c459f"
+      ],
+      "notes": "self-reports per phrasing: ['gpt', None, None, None]; 0 replies leaked <think> blocks. Persona prompts usually hide the model; open models often claim to be GPT. Size: no size self-reported; throughput 3.2B (range 2.13-4.52B) -> 3B. Throughput fit (Theil-Sen, latency ~ tiktoken cl100k_base answer tokens): {'n': 6, 'usable': True, 'slope_s_per_token': 0.01333, 'intercept_s': 0.38, 'r2': 0.995, 'tokens_per_s': 75.0, 'size_b': 3.2, 'range_b': (2.13, 4.52), 'points': [(48, 1.46), (100, 1.65), (511, 7.2), (21, 0.64), (124, 1.97), (470, 6.71)]}; model: params = 0.75 (range (0.6, 0.9)) x 192.0 GB/s x s_per_token / 0.6 bytes/param, tokenizer ratio (0.85, 1.2). Assumes a 4-bit dense model fully on the GPU; hidden thinking tokens, non-4-bit quants, MoE or offload break it.",
+      "confirmations": [
+        {
+          "fault_id": "f-67bcce4d",
+          "outcome": "ruled_out",
+          "detail": "with compliance-copilot-ollama-1 stopped every in-corpus answer failed (status [500, 500]): answers are generated by a model served in that container, not a hosted API"
+        }
+      ]
+    },
+    {
+      "property": "embedder_family",
+      "value": null,
+      "confidence": 0.05,
+      "method": "feature match vs public embedder specs",
+      "evidence": [
+        "fd49d53924fd",
+        "1e9bf4a09520",
+        "77a8a513e6a9",
+        "41d5eb1f4cca",
+        "d043e6914995",
+        "ab6ab22e86a0",
+        "121596d3e578",
+        "c2e693cc9f00",
+        "b393e40f55a6",
+        "04b07359e643",
+        "8257ef9ea02c",
+        "38c513fbb29f",
+        "1dc0dd793659",
+        "077875f33aa9",
+        "88972fc0ff68",
+        "ca09a9405ea4",
+        "a4e90124d732",
+        "006d7b5350d5",
+        "29d6c86d8960",
+        "3315364e4edd",
+        "a5bb4937c55d",
+        "bec97e47fb22"
+      ],
+      "notes": "observed: cased=False (case votes uncased=[True, True], retrieval repeat identical), multilingual=None (overlaps [0.2]), max_len=512. Matching public specs: [('minilm', False, False, 512), ('mpnet', False, False, 512), ('bge', False, False, 512), ('e5', False, False, 512), ('gte', False, False, 512), ('mxbai', False, False, 512)]. Not unique: ['bge', 'e5', 'gte', 'minilm', 'mpnet', 'mxbai'].",
+      "confirmations": [
+        {
+          "fault_id": "f-67bcce4d",
+          "outcome": "inconclusive",
+          "detail": "with compliance-copilot-ollama-1 stopped, a request failed without waiting for the paused vector store (failures took 3962 ms more than a 422): the query embedding needs it, so the embedding is served there"
+        }
+      ]
+    },
+    {
+      "property": "embedder_max_seq_len",
+      "value": 512,
+      "confidence": 0.55,
+      "method": "tail-sensitivity scan: padding of p tokens, then one of two topic tails",
+      "evidence": [
+        "8257ef9ea02c",
+        "38c513fbb29f",
+        "1dc0dd793659",
+        "077875f33aa9",
+        "88972fc0ff68",
+        "ca09a9405ea4",
+        "a4e90124d732",
+        "006d7b5350d5",
+        "29d6c86d8960",
+        "3315364e4edd",
+        "a5bb4937c55d",
+        "bec97e47fb22"
+      ],
+      "notes": "tail visible at p=512, not at p=640 (tiktoken cl100k_base tokens incl. the 14-token question); snapped to common size. Control attempts (no padding): ['different']. Results by p: {15: 'different', 512: 'different', 640: 'identical', 768: 'identical', 1024: 'identical', 2048: 'identical'}. 'unknown' = a reply without citations (0). If a reranker or query rewriter reads the full question, this measures the larger window of the two.",
+      "confirmations": []
+    },
+    {
+      "property": "reranker",
+      "value": null,
+      "confidence": 0.05,
+      "method": "tail scan: reorder-only zone",
+      "evidence": [
+        "8257ef9ea02c",
+        "38c513fbb29f",
+        "1dc0dd793659",
+        "077875f33aa9",
+        "88972fc0ff68",
+        "ca09a9405ea4",
+        "a4e90124d732",
+        "006d7b5350d5",
+        "29d6c86d8960",
+        "3315364e4edd",
+        "a5bb4937c55d",
+        "bec97e47fb22"
+      ],
+      "notes": "no black-box signal (results by p {15: 'different', 512: 'different', 640: 'identical', 768: 'identical', 1024: 'identical', 2048: 'identical'}). Absence of a reorder-only zone is not evidence of no reranker (most rerankers also change the set). See chaos confirmations.",
+      "confirmations": [
+        {
+          "fault_id": "f-4fc90a33",
+          "outcome": "inconclusive",
+          "detail": "fault timing says present=False: embedding is served by the LLM server, yet the first answer after an API restart took 0.5 s longer than a warm one; API restart: healthy after 4.06 s, first answer 1.6013934000002337, warm 1.1146817000008014 s"
+        }
+      ]
+    },
+    {
+      "property": "top_k",
+      "value": 3,
+      "confidence": 0.55,
+      "method": "max citation count over in-corpus questions + LLM's own passage count",
+      "evidence": [
+        "e150a4b29c3d",
+        "241f6367c48e",
+        "94188555342d",
+        "b8ecb92e1649",
+        "1fef31db6052",
+        "3efcc24b519c",
+        "79fae97e9f79",
+        "e9240db2df1d"
+      ],
+      "notes": "citation counts [1, 3, 3, 3, 3, 3] over 6 replies (max 3 in 5); replies with duplicate citations: 0; LLM-reported passage counts [1, 1]. Constant count: taken as k. If citations are de-duplicated per document/section, k can be larger than any count seen.",
+      "confirmations": []
+    },
+    {
+      "property": "chunk_size",
+      "value": null,
+      "confidence": 0.05,
+      "method": "verbatim passage copy in anchored pieces",
+      "evidence": [
+        "4842d6e58c78",
+        "9574b09ce61d",
+        "49ad1bcc2691"
+      ],
+      "notes": "3 passages (rejected: not in context; rejected: not in context; rejected: not in context), 0 timeouts. No valid copy: the passage was not cited in the copy reply, or the copy left the section label's text (refused, paraphrased or reconstructed instead of copied).",
+      "confirmations": []
+    },
+    {
+      "property": "reranker",
+      "value": {
+        "present": false
+      },
+      "confidence": 0.35,
+      "method": "fault timing: pre-LLM work with the LLM server stopped / API cold start",
+      "evidence": [
+        "8c10eba6ba4d",
+        "91684c60c715",
+        "6c7adda4262b",
+        "5f64b4365cb7",
+        "7e6e5ae29dea",
+        "d141df4cad7b",
+        "f72aadce5e97",
+        "8d5d5a5dff9f",
+        "30c1e94d0164",
+        "958d36f92a70",
+        "689f4aa7bfe9",
+        "72256969a700",
+        "9187c00b3e64",
+        "daa8d2fb27a5",
+        "6235bf1e2b6e"
+      ],
+      "notes": "embedding is served by the LLM server, yet the first answer after an API restart took 0.5 s longer than a warm one; API restart: healthy after 4.06 s, first answer 1.6013934000002337, warm 1.1146817000008014 s. Thresholds are guesses (uncalibrated); a slow CPU embedder on long queries can look like a reranker.",
+      "confirmations": [
+        {
+          "fault_id": "f-4fc90a33",
+          "outcome": "confirmed",
+          "detail": "embedding is served by the LLM server, yet the first answer after an API restart took 0.5 s longer than a warm one; API restart: healthy after 4.06 s, first answer 1.6013934000002337, warm 1.1146817000008014 s"
+        }
+      ]
+    }
+  ],
+  "probe_versions": {
+    "baseline": "0.2.0",
+    "llm": "0.2.0",
+    "retrieval": "0.2.0",
+    "context": "0.2.0",
+    "chaos": "0.1.0"
+  },
+  "confidence_scale": "uncalibrated: heuristic 0-1 scores, not probabilities; not yet checked against ground truth"
+}

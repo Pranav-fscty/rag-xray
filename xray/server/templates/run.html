@@ -1,0 +1,91 @@
+{% extends "base.html" %}
+{% block title %}Run {{ run.id }} · RAG X-Ray{% endblock %}
+{% block main %}
+<div class="head">
+  <div>
+    <h1 class="mono">{{ run.id }}</h1>
+    <div class="muted"><span class="badge s-{{ run.status }}" id="status">{{ run.status }}</span>
+      &nbsp;{{ run.target_url }} · preset <b>{{ run.label or "—" }}</b> · {{ run.created_at | dt }}
+      {% if run.manifest %} · scored against <code>{{ run.manifest }}</code>{% endif %}</div>
+  </div>
+  <div class="stats">
+    <div class="stat"><b>{{ run.requests }}</b><span>requests</span></div>
+    <div class="stat"><b>{{ findings | length }}</b><span>findings</span></div>
+    {% if score %}<div class="stat"><b>{{ score.accuracy | pct }}</b><span>correct ({{ score.points | pct }} pts)</span></div>{% endif %}
+    {% if faults %}<a class="stat" href="/runs/{{ run.id }}/chaos" style="text-decoration:none;color:inherit"><b>{{ faults | length }}</b><span>faults · timeline</span></a>{% endif %}
+  </div>
+</div>
+
+{% if run.status in ["queued", "running"] %}
+<div class="card pad progress" id="progress">
+  <div><b id="pstep">Waiting to start…</b> <span class="muted small" id="preq">0 requests</span></div>
+  <div class="bar" role="progressbar" aria-label="Probes finished"><i id="pbar" style="width:2%"></i></div>
+  <div class="log" id="plog" aria-live="polite"></div>
+</div>
+{% endif %}
+{% if run.error %}<p class="error" role="alert">{{ run.error }}</p>{% endif %}
+
+{% if findings %}
+<h2>Findings</h2>
+<div class="card">
+{% for f in findings %}
+<details class="finding">
+  <summary>
+    <span class="prop">{{ f.property }}<small>{{ f.method[:70] }}</small></span>
+    <span class="val">{{ f.value_short }}</span>
+    <span class="conf"><span class="bar"><i style="width:{{ (f.confidence * 100) | round | int }}%"></i></span><span>confidence {{ "%.2f" | format(f.confidence) }} (uncalibrated)</span></span>
+    <span>{% if f.verdict %}<span class="badge v-{{ f.verdict }}">{{ f.verdict | replace("_", " ") }}</span>{% elif not f.scored %}<span class="muted small">not scored</span>{% endif %}</span>
+  </summary>
+  <div class="body">
+    <dl class="kv">
+      <dt>Value</dt><dd><pre>{{ f.value_json }}</pre></dd>{% if f.reason %}<dt>Reason</dt><dd class="mono">{{ f.reason }}</dd>{% endif %}
+      {% if f.verdict %}<dt>Truth</dt><dd class="mono">{{ f.truth }}</dd><dt>Rule</dt><dd>{{ f.rule }}</dd>{% endif %}
+      <dt>Method</dt><dd>{{ f.method }}</dd>
+      {% if f.notes %}<dt>Notes</dt><dd class="small">{{ f.notes }}</dd>{% endif %}
+    </dl>
+    {% if f.confirmations %}
+    <div><b>Fault checks</b>
+      {% for c in f.confirmations %}<div class="confirm"><span class="o-{{ c.outcome }}"><b>{{ c.outcome | replace("_", " ") }}</b></span><span class="mono small">{{ c.fault_id }}</span><span class="small">{{ c.detail }}</span></div>{% endfor %}
+    </div>
+    {% endif %}
+    {% if f.supporting %}<div><b>Supporting</b> <span class="muted small">other probes' results for this property (not scored)</span>{% for x in f.supporting %}<div class="small"><span class="mono">{{ x.value_short }}</span> · confidence {{ "%.2f" | format(x.confidence) }}{% if x.reason %} · reason <span class="mono">{{ x.reason }}</span>{% endif %} · <span class="muted">{{ x.method[:80] }}</span></div>{% endfor %}</div>{% endif %}
+    <div><b>Evidence</b> <span class="muted small">{{ f.evidence | length }} traces; open one to load it</span>
+      <div class="evidence">
+      {% for tid in f.evidence[:40] %}
+        <details hx-get="/ui/traces/{{ tid }}?run_id={{ run.id }}" hx-trigger="toggle once" hx-target="find .slot" hx-swap="innerHTML">
+          <summary>{{ tid }}</summary><div class="slot"><div class="loaded muted small">Loading…</div></div></details>
+      {% endfor %}
+      {% if f.evidence | length > 40 %}<div class="muted small">… {{ f.evidence | length - 40 }} more (see <code>/api/runs/{{ run.id }}/findings</code>)</div>{% endif %}
+      </div>
+    </div>
+  </div>
+</details>
+{% endfor %}
+</div>
+{% elif run.status == "done" %}<p class="muted">This run has no findings.</p>{% endif %}
+{% endblock %}
+{% block scripts %}
+{% if run.status in ["queued", "running"] %}
+<script>
+(() => {
+  const es = new EventSource("/api/runs/{{ run.id }}/events");
+  let requests = 0;
+  const $ = (id) => document.getElementById(id);
+  const log = (msg) => { const d = document.createElement("div"); d.textContent = msg; $("plog").prepend(d); };
+  es.onmessage = (m) => {
+    const e = JSON.parse(m.data);
+    if (e.type === "request") { requests++; $("preq").textContent = requests + " requests"; }
+    else if (e.type === "probe_start") {
+      $("pstep").textContent = "Probe " + (e.index + 1) + "/" + e.total + ": " + e.probe;
+      $("pbar").style.width = Math.max(2, 100 * e.index / e.total) + "%";
+      log("start " + e.probe);
+    } else if (e.type === "probe_done") log("done " + e.probe + ": " + e.findings + " finding(s)");
+    else if (e.type === "status") {
+      $("status").textContent = e.status; $("status").className = "badge s-" + e.status;
+      if (e.status === "done" || e.status === "failed") { es.close(); location.reload(); }
+    }
+  };
+})();
+</script>
+{% endif %}
+{% endblock %}

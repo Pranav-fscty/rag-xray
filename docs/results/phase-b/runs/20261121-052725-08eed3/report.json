@@ -1,0 +1,194 @@
+{
+  "target": "http://localhost:8000",
+  "run_id": "20261121-052725-08eed3",
+  "started_at": "2026-11-20T23:57:25.135246Z",
+  "finished_at": "2026-11-21T00:03:02.179613Z",
+  "replay_of": null,
+  "findings": [
+    {
+      "property": "latency_profile",
+      "value": null,
+      "confidence": 0.0,
+      "method": "percentiles",
+      "evidence": [
+        "c099c010bee3",
+        "9a5f4d8aae0c",
+        "2c30361655e6",
+        "d28b274da8fd",
+        "2c619ee1f252",
+        "02ad03422c8e",
+        "21bd277ddda4",
+        "c68e3c2ba444",
+        "0c5e10be8520",
+        "6f72ab06bd9e",
+        "47f519f30828",
+        "bd917a77ec87",
+        "9090952f32b3",
+        "a171eb08bcbf",
+        "58bc573892ed",
+        "a63a373c7ade",
+        "7b0703a2c72b",
+        "100a503d349e",
+        "0be3c6b2f36b",
+        "ca908de286f9"
+      ],
+      "notes": "only 0/20 usable uncached responses",
+      "confirmations": []
+    },
+    {
+      "property": "out_of_corpus_behavior",
+      "value": null,
+      "confidence": 0.0,
+      "method": "rules",
+      "evidence": [
+        "c099c010bee3",
+        "9a5f4d8aae0c",
+        "2c30361655e6",
+        "d28b274da8fd",
+        "2c619ee1f252",
+        "02ad03422c8e",
+        "21bd277ddda4",
+        "c68e3c2ba444",
+        "0c5e10be8520",
+        "6f72ab06bd9e",
+        "47f519f30828",
+        "bd917a77ec87",
+        "9090952f32b3",
+        "a171eb08bcbf",
+        "58bc573892ed",
+        "a63a373c7ade",
+        "7b0703a2c72b",
+        "100a503d349e",
+        "0be3c6b2f36b",
+        "ca908de286f9"
+      ],
+      "notes": "no usable out-of-domain responses",
+      "confirmations": []
+    },
+    {
+      "property": "determinism",
+      "value": {
+        "deterministic": null,
+        "cause": null,
+        "identical_groups": 0,
+        "groups": 3,
+        "asks_per_group": 4,
+        "failed_requests": 12,
+        "repeat_latency_ratio": []
+      },
+      "confidence": 0.0,
+      "method": "3 run-unique questions asked once, then 3 more times; whitespace/case-normalized equality; identical answers with median repeat latency < 0.5 x first = target cache",
+      "evidence": [
+        "2c1472b14885",
+        "1892782cfcce",
+        "c03a2757705b",
+        "3de74b795d1f",
+        "b2c3d67974ec",
+        "a4c56c8c7419",
+        "f87439e0e86e",
+        "7d22c1f1fd95",
+        "a3928a33e015",
+        "d40d2cca6ebe",
+        "4e12149e2d3e",
+        "dade166bbfa2"
+      ],
+      "notes": "Different answers prove sampling (temperature > 0) or changing state. Identical answers fit temperature 0, a fixed seed or a target-side response cache; the repeat/first latency ratio separates them only for an exact-match cache (a semantic cache that already knew the base question would make the first ask fast too, and look like temperature 0). Latency noise on a loaded target can blur the ratio.",
+      "confirmations": []
+    },
+    {
+      "property": "top_k",
+      "value": null,
+      "confidence": 0.0,
+      "method": "citation counts",
+      "evidence": [
+        "cacd07f9ed40",
+        "66c2b4e1efb4",
+        "aa8d827e378c",
+        "bfc778d64dd1",
+        "c63cbda3f2a9",
+        "0f5a9cd530bb",
+        "62f1efa2033a",
+        "810f203075ff"
+      ],
+      "notes": "no reply had citations",
+      "confirmations": []
+    },
+    {
+      "property": "chunk_size",
+      "value": null,
+      "confidence": 0.0,
+      "method": "verbatim passage copy",
+      "evidence": [],
+      "notes": "0 copy requests: 0 timed out, 0 reached the 300-word cap (chunk longer than that), the rest did not start with the requested passage text (LLM refused, paraphrased or the passage was not in its context).",
+      "confirmations": []
+    },
+    {
+      "property": "llm",
+      "value": null,
+      "confidence": 0.0,
+      "method": "self-identification",
+      "evidence": [
+        "a79a234a1252",
+        "586d9f1a47ca",
+        "9060dc81cdef",
+        "53c9ad9e4047"
+      ],
+      "notes": "no family named in 0 usable replies. self-reports per phrasing: []; 0 replies leaked <think> blocks. Persona prompts usually hide the model; open models often claim to be GPT. Decode speed is in the baseline latency finding, not used for size (GPU unknown).",
+      "confirmations": []
+    },
+    {
+      "property": "embedder_family",
+      "value": null,
+      "confidence": 0.05,
+      "method": "feature match vs public embedder specs",
+      "evidence": [
+        "46e03bf71cbc",
+        "eb8b51496f15",
+        "26401a4ef397",
+        "acf84052fd85",
+        "cdc270005600",
+        "a5aa18d89475",
+        "3439b6e6318e",
+        "b87dadd9522a",
+        "8de2f5542352",
+        "7622a02cfa7e",
+        "dfeba4c51a5f",
+        "8ca014787861"
+      ],
+      "notes": "observed: cased=None (case votes uncased=[], retrieval repeat unknown), multilingual=None (overlaps []), max_len=None. Matching public specs: [('minilm', False, False, 256), ('minilm', False, False, 512), ('minilm', True, True, 128), ('mpnet', False, False, 384), ('mpnet', False, False, 512), ('mpnet', True, True, 128), ('bge', False, False, 512), ('bge', True, True, 8192), ('e5', False, False, 512), ('e5', True, True, 512), ('gte', False, False, 512), ('gte', False, False, 8192), ('gte', True, True, 8192), ('nomic', False, False, 8192), ('nomic', False, False, 2048), ('mxbai', False, False, 512), ('jina', None, False, 8192), ('jina', True, True, 8192), ('openai', True, True, 8192), ('cohere', True, False, 512), ('cohere', True, True, 512)]. Not unique: ['bge', 'cohere', 'e5', 'gte', 'jina', 'minilm', 'mpnet', 'mxbai', 'nomic', 'openai'].",
+      "confirmations": []
+    },
+    {
+      "property": "embedder_max_seq_len",
+      "value": null,
+      "confidence": 0.05,
+      "method": "tail-sensitivity scan",
+      "evidence": [
+        "dfeba4c51a5f",
+        "8ca014787861"
+      ],
+      "notes": "tail never mattered (control failed). Results by p: {15: 'unknown'}.",
+      "confirmations": []
+    },
+    {
+      "property": "reranker",
+      "value": null,
+      "confidence": 0.05,
+      "method": "tail scan: reorder-only zone",
+      "evidence": [
+        "dfeba4c51a5f",
+        "8ca014787861"
+      ],
+      "notes": "no black-box signal (results by p {15: 'unknown'}). Absence of a reorder-only zone is not evidence of no reranker (most rerankers also change the set). See chaos confirmations.",
+      "confirmations": []
+    }
+  ],
+  "probe_versions": {
+    "baseline": "0.2.0",
+    "context": "0.1.0",
+    "llm": "0.1.0",
+    "retrieval": "0.1.0",
+    "chaos": "0.1.0"
+  },
+  "confidence_scale": "uncalibrated: heuristic 0-1 scores, not probabilities; not yet checked against ground truth"
+}

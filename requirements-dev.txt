@@ -1,0 +1,5 @@
+# Lint, type check and coverage (CI). Runtime + test deps are in requirements.lock.
+ruff==0.17.6
+mypy==2.4.1
+pytest-cov==7.1.0
+coverage==7.17.4

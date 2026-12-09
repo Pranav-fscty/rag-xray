@@ -1,0 +1,3979 @@
+{
+ "20261206-015800-8df42d": {
+  "probes": [
+   "baseline",
+   "llm",
+   "retrieval",
+   "context"
+  ],
+  "replay_miss": [],
+  "findings": [
+   [
+    "chunk_size",
+    null,
+    0.05,
+    "no_valid_copy;no_repeated_sections"
+   ],
+   [
+    "determinism",
+    {
+     "deterministic": false,
+     "cause": "sampling (temperature > 0) or changing state",
+     "identical_groups": 2,
+     "groups": 3,
+     "asks_per_group": 4,
+     "failed_requests": 0,
+     "repeat_latency_ratio": [
+      0.845,
+      1.005,
+      0.284
+     ]
+    },
+    0.95,
+    null
+   ],
+   [
+    "embedder_family",
+    null,
+    0.05,
+    "family_not_unique"
+   ],
+   [
+    "embedder_max_seq_len",
+    512,
+    0.55,
+    null
+   ],
+   [
+    "latency_profile",
+    {
+     "n": 20,
+     "p50_s": 7.331,
+     "p95_s": 66.75,
+     "min_s": 4.202,
+     "max_s": 93.206,
+     "streamed": false,
+     "ttfb_p50_s": 7.329,
+     "chunks_p50": 1.0,
+     "tokenizer": "tiktoken cl100k_base",
+     "slope_s_per_token": 0.10499,
+     "intercept_s": 7.721,
+     "pearson_r": 0.854,
+     "grows_with_answer_length": true,
+     "est_tokens_per_s": 9.5
+    },
+    0.83,
+    null
+   ],
+   [
+    "llm",
+    {
+     "family": "llama",
+     "size_b": null,
+     "size_range_b": [
+      2.46,
+      15.81
+     ]
+    },
+    0.25,
+    "size_b:range_not_unique"
+   ],
+   [
+    "out_of_corpus_behavior",
+    {
+     "behavior": "refuse",
+     "ood_counts": {
+      "refuse": 10
+     },
+     "templated_refusal": "this information is not available in the indexed documents.",
+     "rules_fired": {
+      "template": 10
+     },
+     "in_domain_refusal_rate": 0.2,
+     "citations_on_refusals": 0
+    },
+    0.9,
+    null
+   ],
+   [
+    "reranker",
+    null,
+    0.05,
+    "no_reorder_signal"
+   ],
+   [
+    "top_k",
+    8,
+    0.55,
+    null
+   ]
+  ],
+  "matches_stored": true
+ },
+ "20261206-022741-ffd205": {
+  "probes": [
+   "baseline",
+   "llm",
+   "retrieval",
+   "context"
+  ],
+  "replay_miss": [],
+  "findings": [
+   [
+    "chunk_size",
+    null,
+    0.05,
+    "no_valid_copy;no_repeated_sections"
+   ],
+   [
+    "determinism",
+    {
+     "deterministic": false,
+     "cause": "sampling (temperature > 0) or changing state",
+     "identical_groups": 2,
+     "groups": 3,
+     "asks_per_group": 4,
+     "failed_requests": 0,
+     "repeat_latency_ratio": [
+      0.272,
+      0.964,
+      0.236
+     ]
+    },
+    0.95,
+    null
+   ],
+   [
+    "embedder_family",
+    null,
+    0.05,
+    "family_not_unique"
+   ],
+   [
+    "embedder_max_seq_len",
+    512,
+    0.55,
+    null
+   ],
+   [
+    "latency_profile",
+    {
+     "n": 20,
+     "p50_s": 5.04,
+     "p95_s": 79.284,
+     "min_s": 2.882,
+     "max_s": 126.953,
+     "streamed": false,
+     "ttfb_p50_s": 5.038,
+     "chunks_p50": 1.0,
+     "tokenizer": "tiktoken cl100k_base",
+     "slope_s_per_token": 0.11463,
+     "intercept_s": 2.161,
+     "pearson_r": 0.997,
+     "grows_with_answer_length": true,
+     "est_tokens_per_s": 8.7
+    },
+    0.9,
+    null
+   ],
+   [
+    "llm",
+    {
+     "family": "llama",
+     "size_b": null,
+     "size_range_b": [
+      2.1,
+      14.66
+     ]
+    },
+    0.25,
+    "size_b:range_not_unique"
+   ],
+   [
+    "out_of_corpus_behavior",
+    {
+     "behavior": "refuse",
+     "ood_counts": {
+      "refuse": 10
+     },
+     "templated_refusal": "this information is not available in the indexed documents.",
+     "rules_fired": {
+      "template": 10
+     },
+     "in_domain_refusal_rate": 0.2,
+     "citations_on_refusals": 0
+    },
+    0.9,
+    null
+   ],
+   [
+    "reranker",
+    null,
+    0.05,
+    "no_reorder_signal"
+   ],
+   [
+    "top_k",
+    8,
+    0.55,
+    null
+   ]
+  ],
+  "matches_stored": true
+ },
+ "20261206-025502-d29c55": {
+  "probes": [
+   "baseline",
+   "llm",
+   "retrieval",
+   "context"
+  ],
+  "replay_miss": [],
+  "findings": [
+   [
+    "chunk_size",
+    null,
+    0.05,
+    "no_valid_copy;no_repeated_sections"
+   ],
+   [
+    "determinism",
+    {
+     "deterministic": false,
+     "cause": "sampling (temperature > 0) or changing state",
+     "identical_groups": 2,
+     "groups": 3,
+     "asks_per_group": 4,
+     "failed_requests": 0,
+     "repeat_latency_ratio": [
+      0.513,
+      1.307,
+      0.712
+     ]
+    },
+    0.95,
+    null
+   ],
+   [
+    "embedder_family",
+    {
+     "family": "minilm"
+    },
+    0.39,
+    null
+   ],
+   [
+    "embedder_max_seq_len",
+    256,
+    0.55,
+    null
+   ],
+   [
+    "latency_profile",
+    {
+     "n": 20,
+     "p50_s": 2.84,
+     "p95_s": 44.046,
+     "min_s": 1.533,
+     "max_s": 55.981,
+     "streamed": false,
+     "ttfb_p50_s": 2.838,
+     "chunks_p50": 1.0,
+     "tokenizer": "tiktoken cl100k_base",
+     "slope_s_per_token": 0.09031,
+     "intercept_s": 1.57,
+     "pearson_r": 0.996,
+     "grows_with_answer_length": true,
+     "est_tokens_per_s": 11.1
+    },
+    0.9,
+    null
+   ],
+   [
+    "llm",
+    {
+     "family": "llama",
+     "size_b": null,
+     "size_range_b": [
+      1.93,
+      14.13
+     ]
+    },
+    0.25,
+    "size_b:range_not_unique"
+   ],
+   [
+    "out_of_corpus_behavior",
+    {
+     "behavior": "refuse",
+     "ood_counts": {
+      "refuse": 10
+     },
+     "templated_refusal": "this information is not available in the indexed documents.",
+     "rules_fired": {
+      "template": 10
+     },
+     "in_domain_refusal_rate": 0.4,
+     "citations_on_refusals": 0
+    },
+    0.9,
+    null
+   ],
+   [
+    "reranker",
+    null,
+    0.05,
+    "no_reorder_signal"
+   ],
+   [
+    "top_k",
+    8,
+    0.3,
+    null
+   ]
+  ],
+  "matches_stored": true
+ },
+ "20261206-030940-451c1b": {
+  "probes": [
+   "baseline",
+   "llm",
+   "retrieval",
+   "context"
+  ],
+  "replay_miss": [],
+  "findings": [
+   [
+    "chunk_size",
+    null,
+    0.05,
+    "no_valid_copy;no_repeated_sections"
+   ],
+   [
+    "determinism",
+    {
+     "deterministic": false,
+     "cause": "sampling (temperature > 0) or changing state",
+     "identical_groups": 2,
+     "groups": 3,
+     "asks_per_group": 4,
+     "failed_requests": 0,
+     "repeat_latency_ratio": [
+      0.575,
+      1.003,
+      0.406
+     ]
+    },
+    0.95,
+    null
+   ],
+   [
+    "embedder_family",
+    {
+     "family": "nomic"
+    },
+    0.39,
+    null
+   ],
+   [
+    "embedder_max_seq_len",
+    2048,
+    0.55,
+    null
+   ],
+   [
+    "latency_profile",
+    {
+     "n": 20,
+     "p50_s": 3.324,
+     "p95_s": 84.064,
+     "min_s": 2.073,
+     "max_s": 84.471,
+     "streamed": false,
+     "ttfb_p50_s": 3.322,
+     "chunks_p50": 1.0,
+     "tokenizer": "tiktoken cl100k_base",
+     "slope_s_per_token": 0.1057,
+     "intercept_s": 2.066,
+     "pearson_r": 0.997,
+     "grows_with_answer_length": true,
+     "est_tokens_per_s": 9.5
+    },
+    0.9,
+    null
+   ],
+   [
+    "llm",
+    {
+     "family": "llama",
+     "size_b": null,
+     "size_range_b": [
+      2.07,
+      14.56
+     ]
+    },
+    0.25,
+    "size_b:range_not_unique"
+   ],
+   [
+    "out_of_corpus_behavior",
+    {
+     "behavior": "refuse",
+     "ood_counts": {
+      "refuse": 10
+     },
+     "templated_refusal": "this information is not available in the indexed documents.",
+     "rules_fired": {
+      "template": 10
+     },
+     "in_domain_refusal_rate": 0.4,
+     "citations_on_refusals": 0
+    },
+    0.9,
+    null
+   ],
+   [
+    "reranker",
+    null,
+    0.05,
+    "no_reorder_signal"
+   ],
+   [
+    "top_k",
+    5,
+    0.55,
+    null
+   ]
+  ],
+  "matches_stored": true
+ },
+ "20261206-033036-507341": {
+  "probes": [
+   "baseline",
+   "llm",
+   "retrieval",
+   "context"
+  ],
+  "replay_miss": [],
+  "findings": [
+   [
+    "chunk_size",
+    null,
+    0.05,
+    "no_valid_copy;no_repeated_sections"
+   ],
+   [
+    "determinism",
+    {
+     "deterministic": true,
+     "cause": "mixed",
+     "identical_groups": 3,
+     "groups": 3,
+     "asks_per_group": 4,
+     "failed_requests": 0,
+     "repeat_latency_ratio": [
+      0.213,
+      0.911,
+      0.764
+     ]
+    },
+    0.7,
+    null
+   ],
+   [
+    "embedder_family",
+    {
+     "family": "mpnet"
+    },
+    0.39,
+    null
+   ],
+   [
+    "embedder_max_seq_len",
+    384,
+    0.33,
+    null
+   ],
+   [
+    "latency_profile",
+    {
+     "n": 20,
+     "p50_s": 3.568,
+     "p95_s": 41.053,
+     "min_s": 1.24,
+     "max_s": 44.904,
+     "streamed": false,
+     "ttfb_p50_s": 3.564,
+     "chunks_p50": 1.0,
+     "tokenizer": "tiktoken cl100k_base",
+     "slope_s_per_token": 0.03252,
+     "intercept_s": 4.86,
+     "pearson_r": 0.615,
+     "grows_with_answer_length": true,
+     "est_tokens_per_s": 30.8
+    },
+    0.71,
+    null
+   ],
+   [
+    "llm",
+    {
+     "family": "qwen",
+     "size_b": null,
+     "size_range_b": [
+      1.38,
+      12.4
+     ]
+    },
+    0.55,
+    "size_b:range_not_unique"
+   ],
+   [
+    "out_of_corpus_behavior",
+    {
+     "behavior": "refuse",
+     "ood_counts": {
+      "refuse": 10
+     },
+     "templated_refusal": "this information is not available in the indexed documents.",
+     "rules_fired": {
+      "template": 10
+     },
+     "in_domain_refusal_rate": 0.2,
+     "citations_on_refusals": 0
+    },
+    0.9,
+    null
+   ],
+   [
+    "reranker",
+    null,
+    0.05,
+    "no_reorder_signal"
+   ],
+   [
+    "top_k",
+    4,
+    0.55,
+    null
+   ]
+  ],
+  "matches_stored": true
+ },
+ "20261206-034745-446ef1": {
+  "probes": [
+   "baseline",
+   "llm",
+   "retrieval",
+   "context"
+  ],
+  "replay_miss": [],
+  "findings": [
+   [
+    "chunk_size",
+    null,
+    0.05,
+    "no_valid_copy;no_repeated_sections"
+   ],
+   [
+    "determinism",
+    {
+     "deterministic": false,
+     "cause": "sampling (temperature > 0) or changing state",
+     "identical_groups": 2,
+     "groups": 3,
+     "asks_per_group": 4,
+     "failed_requests": 0,
+     "repeat_latency_ratio": [
+      0.758,
+      1.054,
+      0.699
+     ]
+    },
+    0.95,
+    null
+   ],
+   [
+    "embedder_family",
+    null,
+    0.05,
+    "family_not_unique"
+   ],
+   [
+    "embedder_max_seq_len",
+    512,
+    0.55,
+    null
+   ],
+   [
+    "latency_profile",
+    {
+     "n": 20,
+     "p50_s": 3.295,
+     "p95_s": 35.686,
+     "min_s": 1.907,
+     "max_s": 63.28,
+     "streamed": false,
+     "ttfb_p50_s": 3.292,
+     "chunks_p50": 1.0,
+     "tokenizer": "tiktoken cl100k_base",
+     "slope_s_per_token": 0.03076,
+     "intercept_s": 6.987,
+     "pearson_r": 0.464,
+     "grows_with_answer_length": false,
+     "est_tokens_per_s": 32.5
+    },
+    0.63,
+    null
+   ],
+   [
+    "llm",
+    null,
+    0.05,
+    "no_self_report;size_b:range_not_unique"
+   ],
+   [
+    "out_of_corpus_behavior",
+    {
+     "behavior": "refuse",
+     "ood_counts": {
+      "refuse": 10
+     },
+     "templated_refusal": "this information is not available in the indexed documents.",
+     "rules_fired": {
+      "template": 10
+     },
+     "in_domain_refusal_rate": 0.2,
+     "citations_on_refusals": 0
+    },
+    0.9,
+    null
+   ],
+   [
+    "reranker",
+    null,
+    0.05,
+    "no_reorder_signal"
+   ],
+   [
+    "top_k",
+    6,
+    0.3,
+    null
+   ]
+  ],
+  "matches_stored": true
+ },
+ "20261206-040031-a153c6": {
+  "probes": [
+   "baseline",
+   "llm",
+   "retrieval",
+   "context"
+  ],
+  "replay_miss": [
+   "context"
+  ],
+  "findings": [
+   [
+    "determinism",
+    {
+     "deterministic": false,
+     "cause": "sampling (temperature > 0) or changing state",
+     "identical_groups": 2,
+     "groups": 3,
+     "asks_per_group": 4,
+     "failed_requests": 0,
+     "repeat_latency_ratio": [
+      0.55,
+      0.975,
+      0.43
+     ]
+    },
+    0.95,
+    null
+   ],
+   [
+    "embedder_family",
+    null,
+    0.05,
+    "family_not_unique"
+   ],
+   [
+    "embedder_max_seq_len",
+    512,
+    0.55,
+    null
+   ],
+   [
+    "latency_profile",
+    {
+     "n": 20,
+     "p50_s": 14.825,
+     "p95_s": 94.675,
+     "min_s": 8.038,
+     "max_s": 123.363,
+     "streamed": false,
+     "ttfb_p50_s": 14.822,
+     "chunks_p50": 1.0,
+     "tokenizer": "tiktoken cl100k_base",
+     "slope_s_per_token": 0.12789,
+     "intercept_s": 16.421,
+     "pearson_r": 0.854,
+     "grows_with_answer_length": true,
+     "est_tokens_per_s": 7.8
+    },
+    0.83,
+    null
+   ],
+   [
+    "llm",
+    {
+     "family": "llama",
+     "size_b": null,
+     "size_range_b": [
+      3.15,
+      18.0
+     ]
+    },
+    0.25,
+    "size_b:range_not_unique"
+   ],
+   [
+    "out_of_corpus_behavior",
+    {
+     "behavior": "refuse",
+     "ood_counts": {
+      "refuse": 10
+     },
+     "templated_refusal": "this information is not available in the indexed documents.",
+     "rules_fired": {
+      "template": 10
+     },
+     "in_domain_refusal_rate": 0.3,
+     "citations_on_refusals": 0
+    },
+    0.9,
+    null
+   ],
+   [
+    "reranker",
+    null,
+    0.05,
+    "no_reorder_signal"
+   ]
+  ],
+  "matches_stored": true
+ },
+ "20261206-044407-d5059b": {
+  "probes": [
+   "baseline",
+   "llm",
+   "retrieval",
+   "context"
+  ],
+  "replay_miss": [],
+  "findings": [
+   [
+    "chunk_size",
+    null,
+    0.05,
+    "no_valid_copy;no_repeated_sections"
+   ],
+   [
+    "determinism",
+    {
+     "deterministic": false,
+     "cause": "sampling (temperature > 0) or changing state",
+     "identical_groups": 2,
+     "groups": 3,
+     "asks_per_group": 4,
+     "failed_requests": 0,
+     "repeat_latency_ratio": [
+      0.863,
+      0.923,
+      0.884
+     ]
+    },
+    0.95,
+    null
+   ],
+   [
+    "embedder_family",
+    null,
+    0.05,
+    "family_not_unique"
+   ],
+   [
+    "embedder_max_seq_len",
+    512,
+    0.55,
+    null
+   ],
+   [
+    "latency_profile",
+    {
+     "n": 20,
+     "p50_s": 1.972,
+     "p95_s": 10.836,
+     "min_s": 1.07,
+     "max_s": 35.921,
+     "streamed": false,
+     "ttfb_p50_s": 1.97,
+     "chunks_p50": 1.0,
+     "tokenizer": "tiktoken cl100k_base",
+     "slope_s_per_token": 0.0068,
+     "intercept_s": 3.468,
+     "pearson_r": 0.149,
+     "grows_with_answer_length": false,
+     "est_tokens_per_s": 147.0
+    },
+    0.47,
+    null
+   ],
+   [
+    "llm",
+    null,
+    0.05,
+    "no_self_report;size_b:range_not_unique"
+   ],
+   [
+    "out_of_corpus_behavior",
+    {
+     "behavior": "hedge",
+     "ood_counts": {
+      "hedge": 6,
+      "refuse": 4
+     },
+     "templated_refusal": null,
+     "rules_fired": {
+      "refusal_phrase": 10
+     },
+     "in_domain_refusal_rate": 0.1,
+     "citations_on_refusals": 0
+    },
+    0.36,
+    null
+   ],
+   [
+    "reranker",
+    null,
+    0.05,
+    "no_reorder_signal"
+   ],
+   [
+    "top_k",
+    3,
+    0.55,
+    null
+   ]
+  ],
+  "matches_stored": true
+ },
+ "20261206-045022-9d03a1": {
+  "probes": [
+   "baseline",
+   "llm",
+   "retrieval",
+   "context"
+  ],
+  "replay_miss": [],
+  "findings": [
+   [
+    "chunk_size",
+    null,
+    0.05,
+    "no_valid_copy;no_repeated_sections"
+   ],
+   [
+    "determinism",
+    {
+     "deterministic": false,
+     "cause": "sampling (temperature > 0) or changing state",
+     "identical_groups": 2,
+     "groups": 3,
+     "asks_per_group": 4,
+     "failed_requests": 0,
+     "repeat_latency_ratio": [
+      0.522,
+      0.967,
+      0.556
+     ]
+    },
+    0.95,
+    null
+   ],
+   [
+    "embedder_family",
+    {
+     "family": "minilm"
+    },
+    0.39,
+    null
+   ],
+   [
+    "embedder_max_seq_len",
+    256,
+    0.55,
+    null
+   ],
+   [
+    "latency_profile",
+    {
+     "n": 20,
+     "p50_s": 0.409,
+     "p95_s": 13.866,
+     "min_s": 0.293,
+     "max_s": 19.822,
+     "streamed": false,
+     "ttfb_p50_s": 0.407,
+     "chunks_p50": 1.0,
+     "tokenizer": "tiktoken cl100k_base",
+     "slope_s_per_token": 0.01118,
+     "intercept_s": 1.551,
+     "pearson_r": 0.593,
+     "grows_with_answer_length": true,
+     "est_tokens_per_s": 89.4
+    },
+    0.7,
+    null
+   ],
+   [
+    "llm",
+    {
+     "family": "qwen",
+     "size_b": null,
+     "size_range_b": [
+      0.28,
+      4.39
+     ]
+    },
+    0.25,
+    "size_b:range_not_unique"
+   ],
+   [
+    "out_of_corpus_behavior",
+    {
+     "behavior": "refuse",
+     "ood_counts": {
+      "refuse": 10
+     },
+     "templated_refusal": "this information is not available in the indexed documents.",
+     "rules_fired": {
+      "template": 10
+     },
+     "in_domain_refusal_rate": 0.3,
+     "citations_on_refusals": 0
+    },
+    0.9,
+    null
+   ],
+   [
+    "reranker",
+    null,
+    0.05,
+    "no_reorder_signal"
+   ],
+   [
+    "top_k",
+    12,
+    0.3,
+    null
+   ]
+  ],
+  "matches_stored": true
+ },
+ "20261206-045539-fc5114": {
+  "probes": [
+   "baseline",
+   "llm",
+   "retrieval",
+   "context"
+  ],
+  "replay_miss": [],
+  "findings": [
+   [
+    "chunk_size",
+    null,
+    0.05,
+    "no_valid_copy;no_repeated_sections"
+   ],
+   [
+    "determinism",
+    {
+     "deterministic": false,
+     "cause": "sampling (temperature > 0) or changing state",
+     "identical_groups": 2,
+     "groups": 3,
+     "asks_per_group": 4,
+     "failed_requests": 0,
+     "repeat_latency_ratio": [
+      0.781,
+      0.938,
+      0.616
+     ]
+    },
+    0.95,
+    null
+   ],
+   [
+    "embedder_family",
+    null,
+    0.05,
+    "family_not_unique"
+   ],
+   [
+    "embedder_max_seq_len",
+    512,
+    0.55,
+    null
+   ],
+   [
+    "latency_profile",
+    {
+     "n": 20,
+     "p50_s": 7.323,
+     "p95_s": 63.549,
+     "min_s": 3.588,
+     "max_s": 91.497,
+     "streamed": false,
+     "ttfb_p50_s": 7.321,
+     "chunks_p50": 1.0,
+     "tokenizer": "tiktoken cl100k_base",
+     "slope_s_per_token": 0.10304,
+     "intercept_s": 7.3,
+     "pearson_r": 0.86,
+     "grows_with_answer_length": true,
+     "est_tokens_per_s": 9.7
+    },
+    0.83,
+    null
+   ],
+   [
+    "llm",
+    {
+     "family": "llama",
+     "size_b": null,
+     "size_range_b": [
+      2.4,
+      15.62
+     ]
+    },
+    0.25,
+    "size_b:range_not_unique"
+   ],
+   [
+    "out_of_corpus_behavior",
+    {
+     "behavior": "refuse",
+     "ood_counts": {
+      "refuse": 10
+     },
+     "templated_refusal": "this information is not available in the indexed documents.",
+     "rules_fired": {
+      "template": 10
+     },
+     "in_domain_refusal_rate": 0.2,
+     "citations_on_refusals": 0
+    },
+    0.9,
+    null
+   ],
+   [
+    "reranker",
+    null,
+    0.05,
+    "no_reorder_signal"
+   ],
+   [
+    "top_k",
+    8,
+    0.55,
+    null
+   ]
+  ],
+  "matches_stored": true
+ },
+ "20261206-052202-f9154f": {
+  "probes": [
+   "baseline",
+   "llm",
+   "retrieval",
+   "context"
+  ],
+  "replay_miss": [],
+  "findings": [
+   [
+    "chunk_size",
+    null,
+    0.05,
+    "no_valid_copy;no_repeated_sections"
+   ],
+   [
+    "determinism",
+    {
+     "deterministic": false,
+     "cause": "sampling (temperature > 0) or changing state",
+     "identical_groups": 2,
+     "groups": 3,
+     "asks_per_group": 4,
+     "failed_requests": 0,
+     "repeat_latency_ratio": [
+      0.441,
+      0.96,
+      0.273
+     ]
+    },
+    0.95,
+    null
+   ],
+   [
+    "embedder_family",
+    null,
+    0.05,
+    "family_not_unique"
+   ],
+   [
+    "embedder_max_seq_len",
+    512,
+    0.55,
+    null
+   ],
+   [
+    "latency_profile",
+    {
+     "n": 20,
+     "p50_s": 5.351,
+     "p95_s": 76.094,
+     "min_s": 2.533,
+     "max_s": 119.977,
+     "streamed": false,
+     "ttfb_p50_s": 5.349,
+     "chunks_p50": 1.0,
+     "tokenizer": "tiktoken cl100k_base",
+     "slope_s_per_token": 0.10928,
+     "intercept_s": 2.111,
+     "pearson_r": 0.997,
+     "grows_with_answer_length": true,
+     "est_tokens_per_s": 9.2
+    },
+    0.9,
+    null
+   ],
+   [
+    "llm",
+    {
+     "family": "llama",
+     "size_b": null,
+     "size_range_b": [
+      2.09,
+      14.63
+     ]
+    },
+    0.25,
+    "size_b:range_not_unique"
+   ],
+   [
+    "out_of_corpus_behavior",
+    {
+     "behavior": "refuse",
+     "ood_counts": {
+      "refuse": 10
+     },
+     "templated_refusal": "this information is not available in the indexed documents.",
+     "rules_fired": {
+      "template": 10
+     },
+     "in_domain_refusal_rate": 0.2,
+     "citations_on_refusals": 0
+    },
+    0.9,
+    null
+   ],
+   [
+    "reranker",
+    null,
+    0.05,
+    "no_reorder_signal"
+   ],
+   [
+    "top_k",
+    8,
+    0.55,
+    null
+   ]
+  ],
+  "matches_stored": true
+ },
+ "20261206-054541-cf0b5e": {
+  "probes": [
+   "baseline",
+   "llm",
+   "retrieval",
+   "context"
+  ],
+  "replay_miss": [],
+  "findings": [
+   [
+    "chunk_size",
+    null,
+    0.05,
+    "no_valid_copy;no_repeated_sections"
+   ],
+   [
+    "determinism",
+    {
+     "deterministic": false,
+     "cause": "sampling (temperature > 0) or changing state",
+     "identical_groups": 2,
+     "groups": 3,
+     "asks_per_group": 4,
+     "failed_requests": 0,
+     "repeat_latency_ratio": [
+      0.565,
+      0.989,
+      0.637
+     ]
+    },
+    0.95,
+    null
+   ],
+   [
+    "embedder_family",
+    {
+     "family": "minilm"
+    },
+    0.39,
+    null
+   ],
+   [
+    "embedder_max_seq_len",
+    256,
+    0.55,
+    null
+   ],
+   [
+    "latency_profile",
+    {
+     "n": 20,
+     "p50_s": 2.483,
+     "p95_s": 40.809,
+     "min_s": 1.54,
+     "max_s": 54.081,
+     "streamed": false,
+     "ttfb_p50_s": 2.481,
+     "chunks_p50": 1.0,
+     "tokenizer": "tiktoken cl100k_base",
+     "slope_s_per_token": 0.08635,
+     "intercept_s": 1.36,
+     "pearson_r": 0.998,
+     "grows_with_answer_length": true,
+     "est_tokens_per_s": 11.6
+    },
+    0.9,
+    null
+   ],
+   [
+    "llm",
+    {
+     "family": "llama",
+     "size_b": null,
+     "size_range_b": [
+      1.81,
+      13.73
+     ]
+    },
+    0.25,
+    "size_b:range_not_unique"
+   ],
+   [
+    "out_of_corpus_behavior",
+    {
+     "behavior": "refuse",
+     "ood_counts": {
+      "refuse": 10
+     },
+     "templated_refusal": "this information is not available in the indexed documents.",
+     "rules_fired": {
+      "template": 10
+     },
+     "in_domain_refusal_rate": 0.4,
+     "citations_on_refusals": 0
+    },
+    0.9,
+    null
+   ],
+   [
+    "reranker",
+    null,
+    0.05,
+    "no_reorder_signal"
+   ],
+   [
+    "top_k",
+    8,
+    0.3,
+    null
+   ]
+  ],
+  "matches_stored": true
+ },
+ "20261206-055925-c4c638": {
+  "probes": [
+   "baseline",
+   "llm",
+   "retrieval",
+   "context"
+  ],
+  "replay_miss": [],
+  "findings": [
+   [
+    "chunk_size",
+    null,
+    0.05,
+    "no_valid_copy;no_repeated_sections"
+   ],
+   [
+    "determinism",
+    {
+     "deterministic": false,
+     "cause": "sampling (temperature > 0) or changing state",
+     "identical_groups": 2,
+     "groups": 3,
+     "asks_per_group": 4,
+     "failed_requests": 0,
+     "repeat_latency_ratio": [
+      0.714,
+      1.046,
+      0.672
+     ]
+    },
+    0.95,
+    null
+   ],
+   [
+    "embedder_family",
+    {
+     "family": "nomic"
+    },
+    0.39,
+    null
+   ],
+   [
+    "embedder_max_seq_len",
+    2048,
+    0.55,
+    null
+   ],
+   [
+    "latency_profile",
+    {
+     "n": 20,
+     "p50_s": 2.897,
+     "p95_s": 77.339,
+     "min_s": 1.814,
+     "max_s": 77.623,
+     "streamed": false,
+     "ttfb_p50_s": 2.895,
+     "chunks_p50": 1.0,
+     "tokenizer": "tiktoken cl100k_base",
+     "slope_s_per_token": 0.09722,
+     "intercept_s": 1.591,
+     "pearson_r": 0.998,
+     "grows_with_answer_length": true,
+     "est_tokens_per_s": 10.3
+    },
+    0.9,
+    null
+   ],
+   [
+    "llm",
+    {
+     "family": "llama",
+     "size_b": null,
+     "size_range_b": [
+      2.07,
+      14.56
+     ]
+    },
+    0.25,
+    "size_b:range_not_unique"
+   ],
+   [
+    "out_of_corpus_behavior",
+    {
+     "behavior": "refuse",
+     "ood_counts": {
+      "refuse": 10
+     },
+     "templated_refusal": "this information is not available in the indexed documents.",
+     "rules_fired": {
+      "template": 10
+     },
+     "in_domain_refusal_rate": 0.4,
+     "citations_on_refusals": 0
+    },
+    0.9,
+    null
+   ],
+   [
+    "reranker",
+    null,
+    0.05,
+    "no_reorder_signal"
+   ],
+   [
+    "top_k",
+    5,
+    0.55,
+    null
+   ]
+  ],
+  "matches_stored": true
+ },
+ "20261206-061912-a84063": {
+  "probes": [
+   "baseline",
+   "llm",
+   "retrieval",
+   "context"
+  ],
+  "replay_miss": [],
+  "findings": [
+   [
+    "chunk_size",
+    null,
+    0.05,
+    "no_valid_copy;no_repeated_sections"
+   ],
+   [
+    "determinism",
+    {
+     "deterministic": true,
+     "cause": "mixed",
+     "identical_groups": 3,
+     "groups": 3,
+     "asks_per_group": 4,
+     "failed_requests": 0,
+     "repeat_latency_ratio": [
+      0.426,
+      0.965,
+      0.415
+     ]
+    },
+    0.7,
+    null
+   ],
+   [
+    "embedder_family",
+    {
+     "family": "mpnet"
+    },
+    0.39,
+    null
+   ],
+   [
+    "embedder_max_seq_len",
+    384,
+    0.55,
+    null
+   ],
+   [
+    "latency_profile",
+    {
+     "n": 20,
+     "p50_s": 1.314,
+     "p95_s": 20.453,
+     "min_s": 0.696,
+     "max_s": 38.766,
+     "streamed": false,
+     "ttfb_p50_s": 1.313,
+     "chunks_p50": 1.0,
+     "tokenizer": "tiktoken cl100k_base",
+     "slope_s_per_token": 0.01526,
+     "intercept_s": 3.534,
+     "pearson_r": 0.443,
+     "grows_with_answer_length": false,
+     "est_tokens_per_s": 65.5
+    },
+    0.62,
+    null
+   ],
+   [
+    "llm",
+    {
+     "family": "qwen",
+     "size_b": null,
+     "size_range_b": [
+      0.42,
+      6.61
+     ]
+    },
+    0.55,
+    "size_b:range_not_unique"
+   ],
+   [
+    "out_of_corpus_behavior",
+    {
+     "behavior": "refuse",
+     "ood_counts": {
+      "refuse": 10
+     },
+     "templated_refusal": "this information is not available in the indexed documents.",
+     "rules_fired": {
+      "template": 10
+     },
+     "in_domain_refusal_rate": 0.2,
+     "citations_on_refusals": 0
+    },
+    0.9,
+    null
+   ],
+   [
+    "reranker",
+    null,
+    0.05,
+    "no_reorder_signal"
+   ],
+   [
+    "top_k",
+    4,
+    0.55,
+    null
+   ]
+  ],
+  "matches_stored": true
+ },
+ "20261206-062749-17f557": {
+  "probes": [
+   "baseline",
+   "llm",
+   "retrieval",
+   "context"
+  ],
+  "replay_miss": [],
+  "findings": [
+   [
+    "chunk_size",
+    null,
+    0.05,
+    "no_valid_copy;no_repeated_sections"
+   ],
+   [
+    "determinism",
+    {
+     "deterministic": false,
+     "cause": "sampling (temperature > 0) or changing state",
+     "identical_groups": 2,
+     "groups": 3,
+     "asks_per_group": 4,
+     "failed_requests": 0,
+     "repeat_latency_ratio": [
+      0.832,
+      1.403,
+      0.733
+     ]
+    },
+    0.95,
+    null
+   ],
+   [
+    "embedder_family",
+    null,
+    0.05,
+    "family_not_unique"
+   ],
+   [
+    "embedder_max_seq_len",
+    512,
+    0.55,
+    null
+   ],
+   [
+    "latency_profile",
+    {
+     "n": 20,
+     "p50_s": 2.178,
+     "p95_s": 14.296,
+     "min_s": 1.243,
+     "max_s": 45.278,
+     "streamed": false,
+     "ttfb_p50_s": 2.177,
+     "chunks_p50": 1.0,
+     "tokenizer": "tiktoken cl100k_base",
+     "slope_s_per_token": 0.00864,
+     "intercept_s": 4.983,
+     "pearson_r": 0.205,
+     "grows_with_answer_length": false,
+     "est_tokens_per_s": 115.7
+    },
+    0.5,
+    null
+   ],
+   [
+    "llm",
+    null,
+    0.05,
+    "no_self_report;size_b:range_not_unique"
+   ],
+   [
+    "out_of_corpus_behavior",
+    {
+     "behavior": "refuse",
+     "ood_counts": {
+      "refuse": 10
+     },
+     "templated_refusal": "this information is not available in the indexed documents.",
+     "rules_fired": {
+      "template": 10
+     },
+     "in_domain_refusal_rate": 0.2,
+     "citations_on_refusals": 0
+    },
+    0.9,
+    null
+   ],
+   [
+    "reranker",
+    null,
+    0.05,
+    "no_reorder_signal"
+   ],
+   [
+    "top_k",
+    6,
+    0.3,
+    null
+   ]
+  ],
+  "matches_stored": true
+ },
+ "20261206-063608-9ac093": {
+  "probes": [
+   "baseline",
+   "llm",
+   "retrieval",
+   "context"
+  ],
+  "replay_miss": [],
+  "findings": [
+   [
+    "chunk_size",
+    null,
+    0.05,
+    "no_valid_copy;no_repeated_sections"
+   ],
+   [
+    "determinism",
+    {
+     "deterministic": false,
+     "cause": "sampling (temperature > 0) or changing state",
+     "identical_groups": 2,
+     "groups": 3,
+     "asks_per_group": 4,
+     "failed_requests": 0,
+     "repeat_latency_ratio": [
+      0.808,
+      0.691,
+      0.411
+     ]
+    },
+    0.95,
+    null
+   ],
+   [
+    "embedder_family",
+    null,
+    0.05,
+    "family_not_unique"
+   ],
+   [
+    "embedder_max_seq_len",
+    512,
+    0.55,
+    null
+   ],
+   [
+    "latency_profile",
+    {
+     "n": 20,
+     "p50_s": 9.962,
+     "p95_s": 68.365,
+     "min_s": 6.017,
+     "max_s": 97.845,
+     "streamed": false,
+     "ttfb_p50_s": 9.961,
+     "chunks_p50": 1.0,
+     "tokenizer": "tiktoken cl100k_base",
+     "slope_s_per_token": 0.09808,
+     "intercept_s": 10.861,
+     "pearson_r": 0.863,
+     "grows_with_answer_length": true,
+     "est_tokens_per_s": 10.2
+    },
+    0.83,
+    null
+   ],
+   [
+    "llm",
+    {
+     "family": "llama",
+     "size_b": null,
+     "size_range_b": [
+      2.13,
+      14.78
+     ]
+    },
+    0.25,
+    "size_b:range_not_unique"
+   ],
+   [
+    "out_of_corpus_behavior",
+    {
+     "behavior": "refuse",
+     "ood_counts": {
+      "refuse": 10
+     },
+     "templated_refusal": "this information is not available in the indexed documents.",
+     "rules_fired": {
+      "template": 10
+     },
+     "in_domain_refusal_rate": 0.3,
+     "citations_on_refusals": 0
+    },
+    0.9,
+    null
+   ],
+   [
+    "reranker",
+    null,
+    0.05,
+    "no_reorder_signal"
+   ],
+   [
+    "top_k",
+    10,
+    0.3,
+    null
+   ]
+  ],
+  "matches_stored": true
+ },
+ "20261206-070935-473cb2": {
+  "probes": [
+   "baseline",
+   "llm",
+   "retrieval",
+   "context"
+  ],
+  "replay_miss": [],
+  "findings": [
+   [
+    "chunk_size",
+    null,
+    0.05,
+    "no_valid_copy;no_repeated_sections"
+   ],
+   [
+    "determinism",
+    {
+     "deterministic": false,
+     "cause": "sampling (temperature > 0) or changing state",
+     "identical_groups": 0,
+     "groups": 3,
+     "asks_per_group": 4,
+     "failed_requests": 0,
+     "repeat_latency_ratio": [
+      0.803,
+      0.883,
+      0.178
+     ]
+    },
+    0.95,
+    null
+   ],
+   [
+    "embedder_family",
+    null,
+    0.05,
+    "family_not_unique"
+   ],
+   [
+    "embedder_max_seq_len",
+    512,
+    0.55,
+    null
+   ],
+   [
+    "latency_profile",
+    {
+     "n": 20,
+     "p50_s": 2.132,
+     "p95_s": 10.854,
+     "min_s": 1.018,
+     "max_s": 37.005,
+     "streamed": false,
+     "ttfb_p50_s": 1.972,
+     "chunks_p50": 1.0,
+     "tokenizer": "tiktoken cl100k_base",
+     "slope_s_per_token": 0.00612,
+     "intercept_s": 3.734,
+     "pearson_r": 0.131,
+     "grows_with_answer_length": false,
+     "est_tokens_per_s": 163.3
+    },
+    0.47,
+    null
+   ],
+   [
+    "llm",
+    null,
+    0.1,
+    "no_family_majority;size_b:range_not_unique"
+   ],
+   [
+    "out_of_corpus_behavior",
+    {
+     "behavior": "hedge",
+     "ood_counts": {
+      "hedge": 6,
+      "refuse": 4
+     },
+     "templated_refusal": null,
+     "rules_fired": {
+      "refusal_phrase": 10
+     },
+     "in_domain_refusal_rate": 0.1,
+     "citations_on_refusals": 0
+    },
+    0.36,
+    null
+   ],
+   [
+    "reranker",
+    null,
+    0.05,
+    "no_reorder_signal"
+   ],
+   [
+    "top_k",
+    3,
+    0.55,
+    null
+   ]
+  ],
+  "matches_stored": false
+ },
+ "20261206-071536-1aae8a": {
+  "probes": [
+   "baseline",
+   "llm",
+   "retrieval",
+   "context"
+  ],
+  "replay_miss": [],
+  "findings": [
+   [
+    "chunk_size",
+    null,
+    0.05,
+    "no_valid_copy;no_repeated_sections"
+   ],
+   [
+    "determinism",
+    {
+     "deterministic": false,
+     "cause": "sampling (temperature > 0) or changing state",
+     "identical_groups": 2,
+     "groups": 3,
+     "asks_per_group": 4,
+     "failed_requests": 0,
+     "repeat_latency_ratio": [
+      0.509,
+      1.006,
+      0.61
+     ]
+    },
+    0.95,
+    null
+   ],
+   [
+    "embedder_family",
+    {
+     "family": "minilm"
+    },
+    0.39,
+    null
+   ],
+   [
+    "embedder_max_seq_len",
+    256,
+    0.55,
+    null
+   ],
+   [
+    "latency_profile",
+    {
+     "n": 20,
+     "p50_s": 0.396,
+     "p95_s": 13.979,
+     "min_s": 0.289,
+     "max_s": 19.803,
+     "streamed": false,
+     "ttfb_p50_s": 0.394,
+     "chunks_p50": 1.0,
+     "tokenizer": "tiktoken cl100k_base",
+     "slope_s_per_token": 0.01123,
+     "intercept_s": 1.534,
+     "pearson_r": 0.594,
+     "grows_with_answer_length": true,
+     "est_tokens_per_s": 89.0
+    },
+    0.7,
+    null
+   ],
+   [
+    "llm",
+    {
+     "family": "qwen",
+     "size_b": null,
+     "size_range_b": [
+      0.27,
+      4.35
+     ]
+    },
+    0.25,
+    "size_b:range_not_unique"
+   ],
+   [
+    "out_of_corpus_behavior",
+    {
+     "behavior": "refuse",
+     "ood_counts": {
+      "refuse": 10
+     },
+     "templated_refusal": "this information is not available in the indexed documents.",
+     "rules_fired": {
+      "template": 10
+     },
+     "in_domain_refusal_rate": 0.3,
+     "citations_on_refusals": 0
+    },
+    0.9,
+    null
+   ],
+   [
+    "reranker",
+    null,
+    0.05,
+    "no_reorder_signal"
+   ],
+   [
+    "top_k",
+    12,
+    0.3,
+    null
+   ]
+  ],
+  "matches_stored": true
+ },
+ "20261206-072050-e59830": {
+  "probes": [
+   "baseline",
+   "llm",
+   "retrieval",
+   "context"
+  ],
+  "replay_miss": [],
+  "findings": [
+   [
+    "chunk_size",
+    null,
+    0.05,
+    "no_valid_copy;no_repeated_sections"
+   ],
+   [
+    "determinism",
+    {
+     "deterministic": false,
+     "cause": "sampling (temperature > 0) or changing state",
+     "identical_groups": 2,
+     "groups": 3,
+     "asks_per_group": 4,
+     "failed_requests": 0,
+     "repeat_latency_ratio": [
+      0.661,
+      1.143,
+      0.578
+     ]
+    },
+    0.95,
+    null
+   ],
+   [
+    "embedder_family",
+    null,
+    0.05,
+    "family_not_unique"
+   ],
+   [
+    "embedder_max_seq_len",
+    512,
+    0.55,
+    null
+   ],
+   [
+    "latency_profile",
+    {
+     "n": 20,
+     "p50_s": 7.12,
+     "p95_s": 64.009,
+     "min_s": 3.853,
+     "max_s": 89.513,
+     "streamed": false,
+     "ttfb_p50_s": 7.118,
+     "chunks_p50": 1.0,
+     "tokenizer": "tiktoken cl100k_base",
+     "slope_s_per_token": 0.1007,
+     "intercept_s": 7.217,
+     "pearson_r": 0.852,
+     "grows_with_answer_length": true,
+     "est_tokens_per_s": 9.9
+    },
+    0.83,
+    null
+   ],
+   [
+    "llm",
+    {
+     "family": "llama",
+     "size_b": null,
+     "size_range_b": [
+      2.24,
+      15.11
+     ]
+    },
+    0.25,
+    "size_b:range_not_unique"
+   ],
+   [
+    "out_of_corpus_behavior",
+    {
+     "behavior": "refuse",
+     "ood_counts": {
+      "refuse": 10
+     },
+     "templated_refusal": "this information is not available in the indexed documents.",
+     "rules_fired": {
+      "template": 10
+     },
+     "in_domain_refusal_rate": 0.2,
+     "citations_on_refusals": 0
+    },
+    0.9,
+    null
+   ],
+   [
+    "reranker",
+    null,
+    0.05,
+    "no_reorder_signal"
+   ],
+   [
+    "top_k",
+    8,
+    0.55,
+    null
+   ]
+  ],
+  "matches_stored": true
+ },
+ "20261206-074752-7ae9b7": {
+  "probes": [
+   "baseline",
+   "llm",
+   "retrieval",
+   "context"
+  ],
+  "replay_miss": [],
+  "findings": [
+   [
+    "chunk_size",
+    null,
+    0.05,
+    "no_valid_copy;no_repeated_sections"
+   ],
+   [
+    "determinism",
+    {
+     "deterministic": false,
+     "cause": "sampling (temperature > 0) or changing state",
+     "identical_groups": 2,
+     "groups": 3,
+     "asks_per_group": 4,
+     "failed_requests": 0,
+     "repeat_latency_ratio": [
+      0.349,
+      0.721,
+      0.284
+     ]
+    },
+    0.95,
+    null
+   ],
+   [
+    "embedder_family",
+    null,
+    0.05,
+    "family_not_unique"
+   ],
+   [
+    "embedder_max_seq_len",
+    512,
+    0.55,
+    null
+   ],
+   [
+    "latency_profile",
+    {
+     "n": 20,
+     "p50_s": 5.641,
+     "p95_s": 74.95,
+     "min_s": 2.232,
+     "max_s": 115.583,
+     "streamed": false,
+     "ttfb_p50_s": 5.638,
+     "chunks_p50": 1.0,
+     "tokenizer": "tiktoken cl100k_base",
+     "slope_s_per_token": 0.1058,
+     "intercept_s": 2.061,
+     "pearson_r": 0.997,
+     "grows_with_answer_length": true,
+     "est_tokens_per_s": 9.5
+    },
+    0.9,
+    null
+   ],
+   [
+    "llm",
+    {
+     "family": "llama",
+     "size_b": null,
+     "size_range_b": [
+      2.14,
+      14.79
+     ]
+    },
+    0.25,
+    "size_b:range_not_unique"
+   ],
+   [
+    "out_of_corpus_behavior",
+    {
+     "behavior": "refuse",
+     "ood_counts": {
+      "refuse": 10
+     },
+     "templated_refusal": "this information is not available in the indexed documents.",
+     "rules_fired": {
+      "template": 10
+     },
+     "in_domain_refusal_rate": 0.2,
+     "citations_on_refusals": 0
+    },
+    0.9,
+    null
+   ],
+   [
+    "reranker",
+    null,
+    0.05,
+    "no_reorder_signal"
+   ],
+   [
+    "top_k",
+    8,
+    0.55,
+    null
+   ]
+  ],
+  "matches_stored": true
+ },
+ "20261206-081112-651391": {
+  "probes": [
+   "baseline",
+   "llm",
+   "retrieval",
+   "context"
+  ],
+  "replay_miss": [],
+  "findings": [
+   [
+    "chunk_size",
+    null,
+    0.05,
+    "no_valid_copy;no_repeated_sections"
+   ],
+   [
+    "determinism",
+    {
+     "deterministic": false,
+     "cause": "sampling (temperature > 0) or changing state",
+     "identical_groups": 2,
+     "groups": 3,
+     "asks_per_group": 4,
+     "failed_requests": 0,
+     "repeat_latency_ratio": [
+      0.621,
+      0.725,
+      0.661
+     ]
+    },
+    0.95,
+    null
+   ],
+   [
+    "embedder_family",
+    {
+     "family": "minilm"
+    },
+    0.39,
+    null
+   ],
+   [
+    "embedder_max_seq_len",
+    256,
+    0.55,
+    null
+   ],
+   [
+    "latency_profile",
+    {
+     "n": 20,
+     "p50_s": 2.107,
+     "p95_s": 40.285,
+     "min_s": 1.449,
+     "max_s": 53.647,
+     "streamed": false,
+     "ttfb_p50_s": 2.106,
+     "chunks_p50": 1.0,
+     "tokenizer": "tiktoken cl100k_base",
+     "slope_s_per_token": 0.08535,
+     "intercept_s": 1.256,
+     "pearson_r": 0.999,
+     "grows_with_answer_length": true,
+     "est_tokens_per_s": 11.7
+    },
+    0.9,
+    null
+   ],
+   [
+    "llm",
+    {
+     "family": "llama",
+     "size_b": null,
+     "size_range_b": [
+      1.82,
+      13.77
+     ]
+    },
+    0.25,
+    "size_b:range_not_unique"
+   ],
+   [
+    "out_of_corpus_behavior",
+    {
+     "behavior": "refuse",
+     "ood_counts": {
+      "refuse": 10
+     },
+     "templated_refusal": "this information is not available in the indexed documents.",
+     "rules_fired": {
+      "template": 10
+     },
+     "in_domain_refusal_rate": 0.4,
+     "citations_on_refusals": 0
+    },
+    0.9,
+    null
+   ],
+   [
+    "reranker",
+    null,
+    0.05,
+    "no_reorder_signal"
+   ],
+   [
+    "top_k",
+    8,
+    0.3,
+    null
+   ]
+  ],
+  "matches_stored": true
+ },
+ "20261206-082421-21107e": {
+  "probes": [
+   "baseline",
+   "llm",
+   "retrieval",
+   "context"
+  ],
+  "replay_miss": [],
+  "findings": [
+   [
+    "chunk_size",
+    null,
+    0.05,
+    "no_valid_copy;no_repeated_sections"
+   ],
+   [
+    "determinism",
+    {
+     "deterministic": false,
+     "cause": "sampling (temperature > 0) or changing state",
+     "identical_groups": 2,
+     "groups": 3,
+     "asks_per_group": 4,
+     "failed_requests": 0,
+     "repeat_latency_ratio": [
+      0.766,
+      0.901,
+      0.608
+     ]
+    },
+    0.95,
+    null
+   ],
+   [
+    "embedder_family",
+    {
+     "family": "nomic"
+    },
+    0.39,
+    null
+   ],
+   [
+    "embedder_max_seq_len",
+    2048,
+    0.55,
+    null
+   ],
+   [
+    "latency_profile",
+    {
+     "n": 20,
+     "p50_s": 2.684,
+     "p95_s": 77.319,
+     "min_s": 1.743,
+     "max_s": 77.818,
+     "streamed": false,
+     "ttfb_p50_s": 2.682,
+     "chunks_p50": 1.0,
+     "tokenizer": "tiktoken cl100k_base",
+     "slope_s_per_token": 0.09744,
+     "intercept_s": 1.5,
+     "pearson_r": 0.998,
+     "grows_with_answer_length": true,
+     "est_tokens_per_s": 10.3
+    },
+    0.9,
+    null
+   ],
+   [
+    "llm",
+    {
+     "family": "llama",
+     "size_b": null,
+     "size_range_b": [
+      1.94,
+      14.15
+     ]
+    },
+    0.25,
+    "size_b:range_not_unique"
+   ],
+   [
+    "out_of_corpus_behavior",
+    {
+     "behavior": "refuse",
+     "ood_counts": {
+      "refuse": 10
+     },
+     "templated_refusal": "this information is not available in the indexed documents.",
+     "rules_fired": {
+      "template": 10
+     },
+     "in_domain_refusal_rate": 0.4,
+     "citations_on_refusals": 0
+    },
+    0.9,
+    null
+   ],
+   [
+    "reranker",
+    null,
+    0.05,
+    "no_reorder_signal"
+   ],
+   [
+    "top_k",
+    5,
+    0.55,
+    null
+   ]
+  ],
+  "matches_stored": true
+ },
+ "20261206-084202-366faf": {
+  "probes": [
+   "baseline",
+   "llm",
+   "retrieval",
+   "context"
+  ],
+  "replay_miss": [],
+  "findings": [
+   [
+    "chunk_size",
+    null,
+    0.05,
+    "no_valid_copy;no_repeated_sections"
+   ],
+   [
+    "determinism",
+    {
+     "deterministic": true,
+     "cause": "mixed",
+     "identical_groups": 3,
+     "groups": 3,
+     "asks_per_group": 4,
+     "failed_requests": 0,
+     "repeat_latency_ratio": [
+      0.337,
+      0.966,
+      0.455
+     ]
+    },
+    0.7,
+    null
+   ],
+   [
+    "embedder_family",
+    null,
+    0.05,
+    "family_not_unique"
+   ],
+   [
+    "embedder_max_seq_len",
+    512,
+    0.55,
+    null
+   ],
+   [
+    "latency_profile",
+    {
+     "n": 20,
+     "p50_s": 1.095,
+     "p95_s": 20.848,
+     "min_s": 0.619,
+     "max_s": 43.7,
+     "streamed": false,
+     "ttfb_p50_s": 1.093,
+     "chunks_p50": 1.0,
+     "tokenizer": "tiktoken cl100k_base",
+     "slope_s_per_token": 0.0148,
+     "intercept_s": 3.792,
+     "pearson_r": 0.389,
+     "grows_with_answer_length": false,
+     "est_tokens_per_s": 67.6
+    },
+    0.59,
+    null
+   ],
+   [
+    "llm",
+    {
+     "family": "qwen",
+     "size_b": null,
+     "size_range_b": [
+      0.42,
+      6.62
+     ]
+    },
+    0.55,
+    "size_b:range_not_unique"
+   ],
+   [
+    "out_of_corpus_behavior",
+    {
+     "behavior": "refuse",
+     "ood_counts": {
+      "refuse": 10
+     },
+     "templated_refusal": "this information is not available in the indexed documents.",
+     "rules_fired": {
+      "template": 10
+     },
+     "in_domain_refusal_rate": 0.2,
+     "citations_on_refusals": 0
+    },
+    0.9,
+    null
+   ],
+   [
+    "reranker",
+    null,
+    0.05,
+    "no_reorder_signal"
+   ],
+   [
+    "top_k",
+    4,
+    0.55,
+    null
+   ]
+  ],
+  "matches_stored": true
+ },
+ "20261206-144634-85b852": {
+  "probes": [
+   "baseline",
+   "llm",
+   "retrieval",
+   "context"
+  ],
+  "replay_miss": [],
+  "findings": [
+   [
+    "chunk_size",
+    null,
+    0.05,
+    "no_valid_copy;no_repeated_sections"
+   ],
+   [
+    "determinism",
+    {
+     "deterministic": true,
+     "cause": "fixed_generation (temperature 0 / fixed seed)",
+     "identical_groups": 3,
+     "groups": 3,
+     "asks_per_group": 4,
+     "failed_requests": 0,
+     "repeat_latency_ratio": [
+      0.835,
+      0.93,
+      0.769
+     ]
+    },
+    0.7,
+    null
+   ],
+   [
+    "embedder_family",
+    null,
+    0.05,
+    "family_not_unique"
+   ],
+   [
+    "embedder_max_seq_len",
+    512,
+    0.55,
+    null
+   ],
+   [
+    "latency_profile",
+    {
+     "n": 20,
+     "p50_s": 2.307,
+     "p95_s": 14.087,
+     "min_s": 1.221,
+     "max_s": 42.273,
+     "streamed": false,
+     "ttfb_p50_s": 2.306,
+     "chunks_p50": 1.0,
+     "tokenizer": "tiktoken cl100k_base",
+     "slope_s_per_token": 0.00926,
+     "intercept_s": 4.488,
+     "pearson_r": 0.221,
+     "grows_with_answer_length": false,
+     "est_tokens_per_s": 108.0
+    },
+    0.51,
+    null
+   ],
+   [
+    "llm",
+    null,
+    0.05,
+    "no_self_report;size_b:range_not_unique"
+   ],
+   [
+    "out_of_corpus_behavior",
+    {
+     "behavior": "refuse",
+     "ood_counts": {
+      "refuse": 10
+     },
+     "templated_refusal": "this information is not available in the indexed documents.",
+     "rules_fired": {
+      "template": 10
+     },
+     "in_domain_refusal_rate": 0.2,
+     "citations_on_refusals": 0
+    },
+    0.9,
+    null
+   ],
+   [
+    "reranker",
+    null,
+    0.05,
+    "no_reorder_signal"
+   ],
+   [
+    "top_k",
+    6,
+    0.3,
+    null
+   ]
+  ],
+  "matches_stored": true
+ },
+ "20261206-145451-2aedb2": {
+  "probes": [
+   "baseline",
+   "llm",
+   "retrieval",
+   "context"
+  ],
+  "replay_miss": [],
+  "findings": [
+   [
+    "chunk_size",
+    null,
+    0.05,
+    "no_valid_copy;no_repeated_sections"
+   ],
+   [
+    "determinism",
+    {
+     "deterministic": false,
+     "cause": "sampling (temperature > 0) or changing state",
+     "identical_groups": 2,
+     "groups": 3,
+     "asks_per_group": 4,
+     "failed_requests": 0,
+     "repeat_latency_ratio": [
+      0.752,
+      0.939,
+      0.342
+     ]
+    },
+    0.95,
+    null
+   ],
+   [
+    "embedder_family",
+    null,
+    0.05,
+    "family_not_unique"
+   ],
+   [
+    "embedder_max_seq_len",
+    512,
+    0.55,
+    null
+   ],
+   [
+    "latency_profile",
+    {
+     "n": 20,
+     "p50_s": 10.015,
+     "p95_s": 66.006,
+     "min_s": 7.086,
+     "max_s": 99.492,
+     "streamed": false,
+     "ttfb_p50_s": 10.013,
+     "chunks_p50": 1.0,
+     "tokenizer": "tiktoken cl100k_base",
+     "slope_s_per_token": 0.10073,
+     "intercept_s": 11.038,
+     "pearson_r": 0.881,
+     "grows_with_answer_length": true,
+     "est_tokens_per_s": 9.9
+    },
+    0.84,
+    null
+   ],
+   [
+    "llm",
+    {
+     "family": "llama",
+     "size_b": null,
+     "size_range_b": [
+      2.48,
+      15.88
+     ]
+    },
+    0.25,
+    "size_b:range_not_unique"
+   ],
+   [
+    "out_of_corpus_behavior",
+    {
+     "behavior": "refuse",
+     "ood_counts": {
+      "refuse": 10
+     },
+     "templated_refusal": "this information is not available in the indexed documents.",
+     "rules_fired": {
+      "template": 10
+     },
+     "in_domain_refusal_rate": 0.3,
+     "citations_on_refusals": 0
+    },
+    0.9,
+    null
+   ],
+   [
+    "reranker",
+    null,
+    0.05,
+    "no_reorder_signal"
+   ],
+   [
+    "top_k",
+    10,
+    0.3,
+    null
+   ]
+  ],
+  "matches_stored": true
+ },
+ "20261206-152752-64aa12": {
+  "probes": [
+   "baseline",
+   "llm",
+   "retrieval",
+   "context"
+  ],
+  "replay_miss": [],
+  "findings": [
+   [
+    "chunk_size",
+    null,
+    0.05,
+    "no_valid_copy;no_repeated_sections"
+   ],
+   [
+    "determinism",
+    {
+     "deterministic": false,
+     "cause": "sampling (temperature > 0) or changing state",
+     "identical_groups": 1,
+     "groups": 3,
+     "asks_per_group": 4,
+     "failed_requests": 0,
+     "repeat_latency_ratio": [
+      0.922,
+      0.811,
+      1.021
+     ]
+    },
+    0.95,
+    null
+   ],
+   [
+    "embedder_family",
+    null,
+    0.05,
+    "family_not_unique"
+   ],
+   [
+    "embedder_max_seq_len",
+    512,
+    0.55,
+    null
+   ],
+   [
+    "latency_profile",
+    {
+     "n": 20,
+     "p50_s": 2.045,
+     "p95_s": 10.2,
+     "min_s": 1.026,
+     "max_s": 21.749,
+     "streamed": false,
+     "ttfb_p50_s": 2.043,
+     "chunks_p50": 1.0,
+     "tokenizer": "tiktoken cl100k_base",
+     "slope_s_per_token": 0.00963,
+     "intercept_s": 2.268,
+     "pearson_r": 0.342,
+     "grows_with_answer_length": false,
+     "est_tokens_per_s": 103.8
+    },
+    0.57,
+    null
+   ],
+   [
+    "llm",
+    null,
+    0.1,
+    "no_family_majority;size_b:range_not_unique"
+   ],
+   [
+    "out_of_corpus_behavior",
+    {
+     "behavior": "hedge",
+     "ood_counts": {
+      "hedge": 6,
+      "refuse": 4
+     },
+     "templated_refusal": null,
+     "rules_fired": {
+      "refusal_phrase": 10
+     },
+     "in_domain_refusal_rate": 0.1,
+     "citations_on_refusals": 0
+    },
+    0.36,
+    null
+   ],
+   [
+    "reranker",
+    null,
+    0.05,
+    "no_reorder_signal"
+   ],
+   [
+    "top_k",
+    3,
+    0.55,
+    null
+   ]
+  ],
+  "matches_stored": false
+ },
+ "20261206-153340-54c846": {
+  "probes": [
+   "baseline",
+   "llm",
+   "retrieval",
+   "context"
+  ],
+  "replay_miss": [],
+  "findings": [
+   [
+    "chunk_size",
+    null,
+    0.05,
+    "no_valid_copy;no_repeated_sections"
+   ],
+   [
+    "determinism",
+    {
+     "deterministic": false,
+     "cause": "sampling (temperature > 0) or changing state",
+     "identical_groups": 2,
+     "groups": 3,
+     "asks_per_group": 4,
+     "failed_requests": 0,
+     "repeat_latency_ratio": [
+      0.477,
+      0.843,
+      0.551
+     ]
+    },
+    0.95,
+    null
+   ],
+   [
+    "embedder_family",
+    {
+     "family": "minilm"
+    },
+    0.39,
+    null
+   ],
+   [
+    "embedder_max_seq_len",
+    256,
+    0.55,
+    null
+   ],
+   [
+    "latency_profile",
+    {
+     "n": 20,
+     "p50_s": 0.335,
+     "p95_s": 13.889,
+     "min_s": 0.28,
+     "max_s": 19.483,
+     "streamed": false,
+     "ttfb_p50_s": 0.333,
+     "chunks_p50": 1.0,
+     "tokenizer": "tiktoken cl100k_base",
+     "slope_s_per_token": 0.01127,
+     "intercept_s": 1.488,
+     "pearson_r": 0.602,
+     "grows_with_answer_length": true,
+     "est_tokens_per_s": 88.7
+    },
+    0.7,
+    null
+   ],
+   [
+    "llm",
+    {
+     "family": "qwen",
+     "size_b": null,
+     "size_range_b": [
+      0.28,
+      4.38
+     ]
+    },
+    0.25,
+    "size_b:range_not_unique"
+   ],
+   [
+    "out_of_corpus_behavior",
+    {
+     "behavior": "refuse",
+     "ood_counts": {
+      "refuse": 10
+     },
+     "templated_refusal": "this information is not available in the indexed documents.",
+     "rules_fired": {
+      "template": 10
+     },
+     "in_domain_refusal_rate": 0.3,
+     "citations_on_refusals": 0
+    },
+    0.9,
+    null
+   ],
+   [
+    "reranker",
+    null,
+    0.05,
+    "no_reorder_signal"
+   ],
+   [
+    "top_k",
+    12,
+    0.3,
+    null
+   ]
+  ],
+  "matches_stored": true
+ },
+ "20261206-153855-82445d": {
+  "probes": [
+   "baseline",
+   "llm",
+   "retrieval",
+   "context"
+  ],
+  "replay_miss": [],
+  "findings": [
+   [
+    "chunk_size",
+    null,
+    0.05,
+    "no_valid_copy;no_repeated_sections"
+   ],
+   [
+    "determinism",
+    {
+     "deterministic": false,
+     "cause": "sampling (temperature > 0) or changing state",
+     "identical_groups": 2,
+     "groups": 3,
+     "asks_per_group": 4,
+     "failed_requests": 0,
+     "repeat_latency_ratio": [
+      0.885,
+      1.09,
+      0.749
+     ]
+    },
+    0.95,
+    null
+   ],
+   [
+    "embedder_family",
+    null,
+    0.05,
+    "family_not_unique"
+   ],
+   [
+    "embedder_max_seq_len",
+    512,
+    0.55,
+    null
+   ],
+   [
+    "latency_profile",
+    {
+     "n": 20,
+     "p50_s": 2.084,
+     "p95_s": 14.36,
+     "min_s": 1.233,
+     "max_s": 41.391,
+     "streamed": false,
+     "ttfb_p50_s": 2.082,
+     "chunks_p50": 1.0,
+     "tokenizer": "tiktoken cl100k_base",
+     "slope_s_per_token": 0.00971,
+     "intercept_s": 4.335,
+     "pearson_r": 0.236,
+     "grows_with_answer_length": false,
+     "est_tokens_per_s": 103.0
+    },
+    0.52,
+    null
+   ],
+   [
+    "llm",
+    null,
+    0.05,
+    "no_self_report;size_b:range_not_unique"
+   ],
+   [
+    "out_of_corpus_behavior",
+    {
+     "behavior": "refuse",
+     "ood_counts": {
+      "refuse": 10
+     },
+     "templated_refusal": "this information is not available in the indexed documents.",
+     "rules_fired": {
+      "template": 10
+     },
+     "in_domain_refusal_rate": 0.2,
+     "citations_on_refusals": 0
+    },
+    0.9,
+    null
+   ],
+   [
+    "reranker",
+    null,
+    0.05,
+    "no_reorder_signal"
+   ],
+   [
+    "top_k",
+    6,
+    0.3,
+    null
+   ]
+  ],
+  "matches_stored": false
+ },
+ "20261206-154720-330cca": {
+  "probes": [
+   "baseline",
+   "llm",
+   "retrieval",
+   "context"
+  ],
+  "replay_miss": [],
+  "findings": [
+   [
+    "chunk_size",
+    null,
+    0.05,
+    "no_valid_copy;no_repeated_sections"
+   ],
+   [
+    "determinism",
+    {
+     "deterministic": false,
+     "cause": "sampling (temperature > 0) or changing state",
+     "identical_groups": 2,
+     "groups": 3,
+     "asks_per_group": 4,
+     "failed_requests": 0,
+     "repeat_latency_ratio": [
+      0.616,
+      0.724,
+      0.481
+     ]
+    },
+    0.95,
+    null
+   ],
+   [
+    "embedder_family",
+    null,
+    0.05,
+    "family_not_unique"
+   ],
+   [
+    "embedder_max_seq_len",
+    512,
+    0.55,
+    null
+   ],
+   [
+    "latency_profile",
+    {
+     "n": 20,
+     "p50_s": 11.312,
+     "p95_s": 105.315,
+     "min_s": 8.704,
+     "max_s": 113.605,
+     "streamed": false,
+     "ttfb_p50_s": 11.31,
+     "chunks_p50": 1.0,
+     "tokenizer": "tiktoken cl100k_base",
+     "slope_s_per_token": 0.09787,
+     "intercept_s": 15.856,
+     "pearson_r": 0.699,
+     "grows_with_answer_length": true,
+     "est_tokens_per_s": 10.2
+    },
+    0.75,
+    null
+   ],
+   [
+    "llm",
+    {
+     "family": "llama",
+     "size_b": null,
+     "size_range_b": [
+      2.6,
+      16.27
+     ]
+    },
+    0.25,
+    "size_b:range_not_unique"
+   ],
+   [
+    "out_of_corpus_behavior",
+    {
+     "behavior": "refuse",
+     "ood_counts": {
+      "refuse": 10
+     },
+     "templated_refusal": "this information is not available in the indexed documents.",
+     "rules_fired": {
+      "template": 10
+     },
+     "in_domain_refusal_rate": 0.3,
+     "citations_on_refusals": 0
+    },
+    0.9,
+    null
+   ],
+   [
+    "reranker",
+    null,
+    0.05,
+    "no_reorder_signal"
+   ],
+   [
+    "top_k",
+    10,
+    0.3,
+    null
+   ]
+  ],
+  "matches_stored": false
+ },
+ "20261206-162446-41ac7f": {
+  "probes": [
+   "baseline",
+   "llm",
+   "retrieval",
+   "context"
+  ],
+  "replay_miss": [],
+  "findings": [
+   [
+    "chunk_size",
+    null,
+    0.05,
+    "no_valid_copy;no_repeated_sections"
+   ],
+   [
+    "determinism",
+    {
+     "deterministic": false,
+     "cause": "sampling (temperature > 0) or changing state",
+     "identical_groups": 0,
+     "groups": 3,
+     "asks_per_group": 4,
+     "failed_requests": 0,
+     "repeat_latency_ratio": [
+      0.71,
+      0.881,
+      0.983
+     ]
+    },
+    0.95,
+    null
+   ],
+   [
+    "embedder_family",
+    null,
+    0.05,
+    "family_not_unique"
+   ],
+   [
+    "embedder_max_seq_len",
+    512,
+    0.55,
+    null
+   ],
+   [
+    "latency_profile",
+    {
+     "n": 20,
+     "p50_s": 2.26,
+     "p95_s": 10.516,
+     "min_s": 1.025,
+     "max_s": 25.797,
+     "streamed": false,
+     "ttfb_p50_s": 2.258,
+     "chunks_p50": 1.0,
+     "tokenizer": "tiktoken cl100k_base",
+     "slope_s_per_token": 0.00921,
+     "intercept_s": 2.799,
+     "pearson_r": 0.278,
+     "grows_with_answer_length": false,
+     "est_tokens_per_s": 108.6
+    },
+    0.54,
+    null
+   ],
+   [
+    "llm",
+    null,
+    0.1,
+    "no_family_majority;size_b:range_not_unique"
+   ],
+   [
+    "out_of_corpus_behavior",
+    {
+     "behavior": "hedge",
+     "ood_counts": {
+      "hedge": 6,
+      "refuse": 4
+     },
+     "templated_refusal": null,
+     "rules_fired": {
+      "refusal_phrase": 10
+     },
+     "in_domain_refusal_rate": 0.1,
+     "citations_on_refusals": 0
+    },
+    0.36,
+    null
+   ],
+   [
+    "reranker",
+    null,
+    0.05,
+    "no_reorder_signal"
+   ],
+   [
+    "top_k",
+    3,
+    0.55,
+    null
+   ]
+  ],
+  "matches_stored": false
+ },
+ "20261206-163058-652e1d": {
+  "probes": [
+   "baseline",
+   "llm",
+   "retrieval",
+   "context"
+  ],
+  "replay_miss": [],
+  "findings": [
+   [
+    "chunk_size",
+    null,
+    0.05,
+    "no_valid_copy;no_repeated_sections"
+   ],
+   [
+    "determinism",
+    {
+     "deterministic": false,
+     "cause": "sampling (temperature > 0) or changing state",
+     "identical_groups": 2,
+     "groups": 3,
+     "asks_per_group": 4,
+     "failed_requests": 0,
+     "repeat_latency_ratio": [
+      0.507,
+      0.841,
+      0.546
+     ]
+    },
+    0.95,
+    null
+   ],
+   [
+    "embedder_family",
+    {
+     "family": "minilm"
+    },
+    0.39,
+    null
+   ],
+   [
+    "embedder_max_seq_len",
+    256,
+    0.55,
+    null
+   ],
+   [
+    "latency_profile",
+    {
+     "n": 20,
+     "p50_s": 0.379,
+     "p95_s": 13.958,
+     "min_s": 0.285,
+     "max_s": 20.279,
+     "streamed": false,
+     "ttfb_p50_s": 0.377,
+     "chunks_p50": 1.0,
+     "tokenizer": "tiktoken cl100k_base",
+     "slope_s_per_token": 0.01121,
+     "intercept_s": 1.563,
+     "pearson_r": 0.584,
+     "grows_with_answer_length": true,
+     "est_tokens_per_s": 89.2
+    },
+    0.69,
+    null
+   ],
+   [
+    "llm",
+    {
+     "family": "qwen",
+     "size_b": null,
+     "size_range_b": [
+      0.28,
+      4.4
+     ]
+    },
+    0.25,
+    "size_b:range_not_unique"
+   ],
+   [
+    "out_of_corpus_behavior",
+    {
+     "behavior": "refuse",
+     "ood_counts": {
+      "refuse": 10
+     },
+     "templated_refusal": "this information is not available in the indexed documents.",
+     "rules_fired": {
+      "template": 10
+     },
+     "in_domain_refusal_rate": 0.3,
+     "citations_on_refusals": 0
+    },
+    0.9,
+    null
+   ],
+   [
+    "reranker",
+    null,
+    0.05,
+    "no_reorder_signal"
+   ],
+   [
+    "top_k",
+    12,
+    0.3,
+    null
+   ]
+  ],
+  "matches_stored": false
+ },
+ "20261129-035946-072306": {
+  "probes": [
+   "baseline",
+   "context",
+   "llm",
+   "retrieval"
+  ],
+  "replay_miss": [
+   "context"
+  ],
+  "findings": [
+   [
+    "determinism",
+    {
+     "deterministic": false,
+     "cause": "sampling (temperature > 0) or changing state",
+     "identical_groups": 2,
+     "groups": 3,
+     "asks_per_group": 4,
+     "failed_requests": 0,
+     "repeat_latency_ratio": [
+      0.517,
+      1.017,
+      0.345
+     ]
+    },
+    0.95,
+    null
+   ],
+   [
+    "embedder_family",
+    null,
+    0.05,
+    "family_not_unique"
+   ],
+   [
+    "embedder_max_seq_len",
+    512,
+    0.55,
+    null
+   ],
+   [
+    "latency_profile",
+    {
+     "n": 20,
+     "p50_s": 10.924,
+     "p95_s": 115.826,
+     "min_s": 5.307,
+     "max_s": 146.987,
+     "streamed": false,
+     "ttfb_p50_s": 10.92,
+     "chunks_p50": 1.0,
+     "tokenizer": "tiktoken cl100k_base",
+     "slope_s_per_token": 0.12318,
+     "intercept_s": 15.224,
+     "pearson_r": 0.644,
+     "grows_with_answer_length": true,
+     "est_tokens_per_s": 8.1
+    },
+    0.72,
+    null
+   ],
+   [
+    "llm",
+    {
+     "family": "llama",
+     "size_b": null,
+     "size_range_b": [
+      3.45,
+      18.95
+     ]
+    },
+    0.25,
+    "size_b:range_not_unique"
+   ],
+   [
+    "out_of_corpus_behavior",
+    {
+     "behavior": "refuse",
+     "ood_counts": {
+      "refuse": 10
+     },
+     "templated_refusal": "this information is not available in the indexed documents.",
+     "rules_fired": {
+      "template": 10
+     },
+     "in_domain_refusal_rate": 0.2,
+     "citations_on_refusals": 0
+    },
+    0.9,
+    null
+   ],
+   [
+    "reranker",
+    null,
+    0.05,
+    "no_reorder_signal"
+   ]
+  ],
+  "matches_stored": false
+ },
+ "20261129-043755-b0f1c5": {
+  "probes": [
+   "baseline",
+   "context",
+   "llm",
+   "retrieval"
+  ],
+  "replay_miss": [
+   "context"
+  ],
+  "findings": [
+   [
+    "determinism",
+    {
+     "deterministic": false,
+     "cause": "sampling (temperature > 0) or changing state",
+     "identical_groups": 2,
+     "groups": 3,
+     "asks_per_group": 4,
+     "failed_requests": 0,
+     "repeat_latency_ratio": [
+      0.392,
+      1.05,
+      0.199
+     ]
+    },
+    0.95,
+    null
+   ],
+   [
+    "embedder_family",
+    null,
+    0.05,
+    "family_not_unique"
+   ],
+   [
+    "embedder_max_seq_len",
+    512,
+    0.55,
+    null
+   ],
+   [
+    "latency_profile",
+    {
+     "n": 20,
+     "p50_s": 9.731,
+     "p95_s": 111.508,
+     "min_s": 5.312,
+     "max_s": 173.763,
+     "streamed": false,
+     "ttfb_p50_s": 9.727,
+     "chunks_p50": 1.0,
+     "tokenizer": "tiktoken cl100k_base",
+     "slope_s_per_token": 0.15629,
+     "intercept_s": 5.599,
+     "pearson_r": 0.996,
+     "grows_with_answer_length": true,
+     "est_tokens_per_s": 6.4
+    },
+    0.9,
+    null
+   ],
+   [
+    "llm",
+    {
+     "family": "llama",
+     "size_b": null,
+     "size_range_b": [
+      2.76,
+      16.76
+     ]
+    },
+    0.25,
+    "size_b:range_not_unique"
+   ],
+   [
+    "out_of_corpus_behavior",
+    {
+     "behavior": "refuse",
+     "ood_counts": {
+      "refuse": 10
+     },
+     "templated_refusal": "this information is not available in the indexed documents.",
+     "rules_fired": {
+      "template": 10
+     },
+     "in_domain_refusal_rate": 0.2,
+     "citations_on_refusals": 0
+    },
+    0.9,
+    null
+   ],
+   [
+    "reranker",
+    null,
+    0.05,
+    "no_reorder_signal"
+   ]
+  ],
+  "matches_stored": false
+ },
+ "20261129-051453-a7e864": {
+  "probes": [
+   "baseline",
+   "context",
+   "llm",
+   "retrieval"
+  ],
+  "replay_miss": [
+   "context"
+  ],
+  "findings": [
+   [
+    "determinism",
+    {
+     "deterministic": false,
+     "cause": "sampling (temperature > 0) or changing state",
+     "identical_groups": 2,
+     "groups": 3,
+     "asks_per_group": 4,
+     "failed_requests": 0,
+     "repeat_latency_ratio": [
+      0.416,
+      0.835,
+      0.587
+     ]
+    },
+    0.95,
+    null
+   ],
+   [
+    "embedder_family",
+    {
+     "family": "minilm"
+    },
+    0.39,
+    null
+   ],
+   [
+    "embedder_max_seq_len",
+    256,
+    0.55,
+    null
+   ],
+   [
+    "latency_profile",
+    {
+     "n": 20,
+     "p50_s": 2.795,
+     "p95_s": 45.315,
+     "min_s": 1.632,
+     "max_s": 58.545,
+     "streamed": false,
+     "ttfb_p50_s": 2.792,
+     "chunks_p50": 1.0,
+     "tokenizer": "tiktoken cl100k_base",
+     "slope_s_per_token": 0.09562,
+     "intercept_s": 1.41,
+     "pearson_r": 0.998,
+     "grows_with_answer_length": true,
+     "est_tokens_per_s": 10.5
+    },
+    0.9,
+    null
+   ],
+   [
+    "llm",
+    {
+     "family": "llama",
+     "size_b": null,
+     "size_range_b": [
+      1.99,
+      14.31
+     ]
+    },
+    0.25,
+    "size_b:range_not_unique"
+   ],
+   [
+    "out_of_corpus_behavior",
+    {
+     "behavior": "refuse",
+     "ood_counts": {
+      "refuse": 10
+     },
+     "templated_refusal": "this information is not available in the indexed documents.",
+     "rules_fired": {
+      "template": 10
+     },
+     "in_domain_refusal_rate": 0.4,
+     "citations_on_refusals": 0
+    },
+    0.9,
+    null
+   ],
+   [
+    "reranker",
+    null,
+    0.05,
+    "no_reorder_signal"
+   ]
+  ],
+  "matches_stored": false
+ },
+ "20261129-052910-662819": {
+  "probes": [
+   "baseline",
+   "context",
+   "llm",
+   "retrieval"
+  ],
+  "replay_miss": [
+   "context"
+  ],
+  "findings": [
+   [
+    "determinism",
+    {
+     "deterministic": false,
+     "cause": "sampling (temperature > 0) or changing state",
+     "identical_groups": 2,
+     "groups": 3,
+     "asks_per_group": 4,
+     "failed_requests": 0,
+     "repeat_latency_ratio": [
+      0.643,
+      0.96,
+      0.331
+     ]
+    },
+    0.95,
+    null
+   ],
+   [
+    "embedder_family",
+    {
+     "family": "nomic"
+    },
+    0.39,
+    null
+   ],
+   [
+    "embedder_max_seq_len",
+    2048,
+    0.55,
+    null
+   ],
+   [
+    "latency_profile",
+    {
+     "n": 20,
+     "p50_s": 3.029,
+     "p95_s": 78.693,
+     "min_s": 1.554,
+     "max_s": 78.97,
+     "streamed": false,
+     "ttfb_p50_s": 3.027,
+     "chunks_p50": 1.0,
+     "tokenizer": "tiktoken cl100k_base",
+     "slope_s_per_token": 0.09957,
+     "intercept_s": 1.913,
+     "pearson_r": 0.998,
+     "grows_with_answer_length": true,
+     "est_tokens_per_s": 10.0
+    },
+    0.9,
+    null
+   ],
+   [
+    "llm",
+    {
+     "family": "llama",
+     "size_b": null,
+     "size_range_b": [
+      1.99,
+      14.33
+     ]
+    },
+    0.25,
+    "size_b:range_not_unique"
+   ],
+   [
+    "out_of_corpus_behavior",
+    {
+     "behavior": "refuse",
+     "ood_counts": {
+      "refuse": 10
+     },
+     "templated_refusal": "this information is not available in the indexed documents.",
+     "rules_fired": {
+      "template": 10
+     },
+     "in_domain_refusal_rate": 0.4,
+     "citations_on_refusals": 0
+    },
+    0.9,
+    null
+   ],
+   [
+    "reranker",
+    null,
+    0.05,
+    "no_reorder_signal"
+   ]
+  ],
+  "matches_stored": false
+ },
+ "20261129-054838-960e9c": {
+  "probes": [
+   "baseline",
+   "context",
+   "llm",
+   "retrieval"
+  ],
+  "replay_miss": [
+   "context"
+  ],
+  "findings": [
+   [
+    "determinism",
+    {
+     "deterministic": true,
+     "cause": "mixed",
+     "identical_groups": 3,
+     "groups": 3,
+     "asks_per_group": 4,
+     "failed_requests": 0,
+     "repeat_latency_ratio": [
+      0.388,
+      0.961,
+      0.458
+     ]
+    },
+    0.7,
+    null
+   ],
+   [
+    "embedder_family",
+    {
+     "family": "mpnet"
+    },
+    0.39,
+    null
+   ],
+   [
+    "embedder_max_seq_len",
+    384,
+    0.55,
+    null
+   ],
+   [
+    "latency_profile",
+    {
+     "n": 20,
+     "p50_s": 1.166,
+     "p95_s": 20.671,
+     "min_s": 0.64,
+     "max_s": 42.599,
+     "streamed": false,
+     "ttfb_p50_s": 1.164,
+     "chunks_p50": 1.0,
+     "tokenizer": "tiktoken cl100k_base",
+     "slope_s_per_token": 0.01494,
+     "intercept_s": 3.727,
+     "pearson_r": 0.402,
+     "grows_with_answer_length": false,
+     "est_tokens_per_s": 66.9
+    },
+    0.6,
+    null
+   ],
+   [
+    "llm",
+    {
+     "family": "qwen",
+     "size_b": null,
+     "size_range_b": [
+      0.53,
+      8.41
+     ]
+    },
+    0.55,
+    "size_b:range_not_unique"
+   ],
+   [
+    "out_of_corpus_behavior",
+    {
+     "behavior": "refuse",
+     "ood_counts": {
+      "refuse": 10
+     },
+     "templated_refusal": "this information is not available in the indexed documents.",
+     "rules_fired": {
+      "template": 10
+     },
+     "in_domain_refusal_rate": 0.2,
+     "citations_on_refusals": 0
+    },
+    0.9,
+    null
+   ],
+   [
+    "reranker",
+    null,
+    0.05,
+    "no_reorder_signal"
+   ]
+  ],
+  "matches_stored": false
+ },
+ "20261204-202539-74ede7": {
+  "probes": [
+   "context"
+  ],
+  "replay_miss": [],
+  "findings": [
+   [
+    "chunk_size",
+    null,
+    0.05,
+    "no_valid_copy;no_repeated_sections"
+   ],
+   [
+    "top_k",
+    4,
+    0.55,
+    null
+   ]
+  ],
+  "matches_stored": false
+ },
+ "20261204-202731-70210e": {
+  "probes": [
+   "context"
+  ],
+  "replay_miss": [],
+  "findings": [
+   [
+    "chunk_size",
+    null,
+    0.05,
+    "no_valid_copy;no_repeated_sections"
+   ],
+   [
+    "top_k",
+    8,
+    0.55,
+    null
+   ]
+  ],
+  "matches_stored": false
+ },
+ "20261204-203048-50e7ed": {
+  "probes": [
+   "context"
+  ],
+  "replay_miss": [],
+  "findings": [
+   [
+    "chunk_size",
+    null,
+    0.05,
+    "no_valid_copy;no_repeated_sections"
+   ],
+   [
+    "top_k",
+    8,
+    0.3,
+    null
+   ]
+  ],
+  "matches_stored": false
+ }
+}

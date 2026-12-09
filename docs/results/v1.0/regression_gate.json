@@ -1,0 +1,84 @@
+{
+  "passed": true,
+  "checked": 13,
+  "rows": [
+    {
+      "run_id": "20261129-035946-072306",
+      "probe": "baseline",
+      "match": true,
+      "findings": 3
+    },
+    {
+      "run_id": "20261129-035946-072306",
+      "probe": "retrieval",
+      "match": true,
+      "findings": 3
+    },
+    {
+      "run_id": "20261129-043755-b0f1c5",
+      "probe": "baseline",
+      "match": true,
+      "findings": 3
+    },
+    {
+      "run_id": "20261129-043755-b0f1c5",
+      "probe": "retrieval",
+      "match": true,
+      "findings": 3
+    },
+    {
+      "run_id": "20261129-051453-a7e864",
+      "probe": "baseline",
+      "match": true,
+      "findings": 3
+    },
+    {
+      "run_id": "20261129-051453-a7e864",
+      "probe": "retrieval",
+      "match": true,
+      "findings": 3
+    },
+    {
+      "run_id": "20261129-052910-662819",
+      "probe": "baseline",
+      "match": true,
+      "findings": 3
+    },
+    {
+      "run_id": "20261129-052910-662819",
+      "probe": "retrieval",
+      "match": true,
+      "findings": 3
+    },
+    {
+      "run_id": "20261129-054838-960e9c",
+      "probe": "baseline",
+      "match": true,
+      "findings": 3
+    },
+    {
+      "run_id": "20261129-054838-960e9c",
+      "probe": "retrieval",
+      "match": true,
+      "findings": 3
+    },
+    {
+      "run_id": "20261204-202539-74ede7",
+      "probe": "context",
+      "match": true,
+      "findings": 2
+    },
+    {
+      "run_id": "20261204-202731-70210e",
+      "probe": "context",
+      "match": true,
+      "findings": 2
+    },
+    {
+      "run_id": "20261204-203048-50e7ed",
+      "probe": "context",
+      "match": true,
+      "findings": 2
+    }
+  ]
+}
